@@ -4,7 +4,6 @@
       SOURCE2=$MODULE-1.6e-manpaths-makewhatis.patch
       SOURCE3=$MODULE-1.6e-trim-dup-manpaths.patch
 SOURCE_URL[0]=https://fossies.org/linux/misc/old/
-SOURCE_URL[1]=http://www.ibiblio.org/pub/Linux/apps/doctools/
   SOURCE2_URL=$PATCH_URL
   SOURCE3_URL=$PATCH_URL
    SOURCE_VFY=sha256:ccdcb8c3f4e0080923d7e818f0e4a202db26c46415eaef361387c20995b8959f
