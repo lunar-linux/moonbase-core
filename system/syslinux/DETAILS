@@ -1,14 +1,15 @@
-          MODULE=syslinux
-         VERSION=6.03
-          SOURCE=$MODULE-$VERSION.tar.xz
-   SOURCE_URL[0]=$KERNEL_URL/pub/linux/utils/boot/$MODULE
-   SOURCE_URL[1]=ftp://ftp.kernel.org/pub/linux/utils/boot/$MODULE
-      SOURCE_VFY=sha1:1bea76b97b4e32a017dd4168e819934b7c6592cc
-        WEB_SITE=http://syslinux.zytor.com
-         ENTERED=20010922
-         UPDATED=20180906
-           SHORT="bootloader for Linux that works on FAT and ISO9660 filesystems"
+       MODULE=syslinux
+      VERSION=6.03
+       SOURCE=$MODULE-$VERSION.tar.xz
+SOURCE_URL[0]=$KERNEL_URL/pub/linux/utils/boot/$MODULE
+SOURCE_URL[1]=ftp://ftp.kernel.org/pub/linux/utils/boot/$MODULE
+   SOURCE_VFY=sha256:26d3986d2bea109d5dc0e4f8c4822a459276cf021125e8c9f23c3cca5d8c850e
+     WEB_SITE=http://syslinux.zytor.com
+      ENTERED=20010922
+      UPDATED=20180906
+        SHORT="bootloader for Linux that works on FAT and ISO9660 filesystems"
 PSAFE=no
+
 cat << EOF
 SYSLINUX is a boot loader for the Linux operating system which operates
 off of MS-DOS floppies. It is intended to simplify first-time
