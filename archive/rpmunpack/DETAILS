@@ -4,7 +4,7 @@
           SOURCE2=rpm2cpio
           SOURCE3=rpmunpack_lzma-2.patch
  SOURCE_DIRECTORY=$BUILD_DIRECTORY/$MODULE
-       SOURCE_URL=http://www.ibiblio.org/pub/Linux/utils/package
+       SOURCE_URL=https://www.ibiblio.org/pub/Linux/utils/package
       SOURCE2_URL=$PATCH_URL
       SOURCE3_URL=$PATCH_URL
        SOURCE_VFY=sha256:4f2e97bdf5cecab2675c63d764b4cf403eb421f887e5abc1e6e41c4767b50ec8
