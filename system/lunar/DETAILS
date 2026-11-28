@@ -1,9 +1,9 @@
           MODULE=lunar
-         VERSION=59
+         VERSION=60
           SOURCE=$MODULE-$VERSION.tar.gz
 SOURCE_DIRECTORY=$BUILD_DIRECTORY/$MODULE-$VERSION
  SOURCE_URL_FULL=https://github.com/lunar-linux/lunar/archive/refs/tags/v$VERSION.tar.gz
-      SOURCE_VFY=sha256:7e065fb3a4411dc7404203792eaf0fa0dd1fe2f9ac9961a6b8ec4b2e2cc38aa0
+      SOURCE_VFY=sha256:0958aa7c5673515f6afd90fd3224a6e5f32516f70ac79406a391f3ca702bd901
         WEB_SITE=http://lunar-linux.org/
          ENTERED=20020218
          UPDATED=20261128
