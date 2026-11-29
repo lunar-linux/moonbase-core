@@ -1,0 +1,11 @@
+# Started by udev (99-qemu-guest-agent.rules) when the virtio agent
+# channel appears, so there is no [Install] section to enable.
+[Unit]
+Description=QEMU Guest Agent
+BindsTo=dev-virtio\x2dports-org.qemu.guest_agent.0.device
+After=dev-virtio\x2dports-org.qemu.guest_agent.0.device
+
+[Service]
+ExecStart=/usr/bin/qemu-ga
+Restart=always
+RestartSec=0

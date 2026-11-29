@@ -1,0 +1,4 @@
+depends glib-2
+depends zlib
+depends python
+depends ninja

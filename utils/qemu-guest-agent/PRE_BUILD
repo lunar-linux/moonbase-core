@@ -1,0 +1,6 @@
+default_pre_build &&
+
+# The "tooling" python group (qemu.qmp, wheel, pip) is only needed for
+# QEMU's own test suite; don't fail offline when wheel/pip are missing
+sedit 's/pythondeps.toml tooling || exit 1/pythondeps.toml tooling || true/' configure &&
+grep -q 'pythondeps.toml tooling || true' configure
