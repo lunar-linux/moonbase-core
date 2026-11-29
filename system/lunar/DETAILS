@@ -1,12 +1,12 @@
           MODULE=lunar
-         VERSION=60
+         VERSION=61
           SOURCE=$MODULE-$VERSION.tar.gz
 SOURCE_DIRECTORY=$BUILD_DIRECTORY/$MODULE-$VERSION
  SOURCE_URL_FULL=https://github.com/lunar-linux/lunar/archive/refs/tags/v$VERSION.tar.gz
-      SOURCE_VFY=sha256:0958aa7c5673515f6afd90fd3224a6e5f32516f70ac79406a391f3ca702bd901
+      SOURCE_VFY=sha256:a3dd0460ba5ad891e19044dc4de6cec4b7b8e87ef866d28e0c42c61231067d4f
         WEB_SITE=http://lunar-linux.org/
          ENTERED=20020218
-         UPDATED=20261128
+         UPDATED=20261129
            SHORT="lunar contains the package management tools for Lunar-Linux."
 USE_WRAPPERS=off
 
