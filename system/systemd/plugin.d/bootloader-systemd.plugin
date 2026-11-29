@@ -23,7 +23,9 @@ plugin_kernel_updatebootloader_systemd() {
     return 2
   fi
 
-  if [ ! -d /sys/firmware/efi ]; then
+  # Maintain entries whenever systemd-boot is installed on the ESP, even when
+  # booted via BIOS (hybrid grub2 + systemd-boot images) or in a chroot
+  if [ ! -d /sys/firmware/efi ] && [ ! -d /boot/loader/entries ]; then
     return 2
   fi
 
@@ -48,9 +50,14 @@ plugin_kernel_updatebootloader_systemd() {
     echo -e "linux\t/vmlinuz-$1-${ARCH}"
     echo -e "initrd\t/initramfs-$1-${ARCH}.img"
 
-    ROOT=$(awk '($2 == "/"){print $1}' /etc/mtab)
-    ROOT_UUID=$(blkid -o udev $ROOT | awk -F= '/^ID_FS_UUID=/ { print $2 }')
-    echo -e "options\t${BOOT_CMDLINE:-loglevel=3 root=UUID=${ROOT_UUID} ro}"
+    # Only probe the root device when needed: /etc/mtab is wrong in a chroot
+    if [ -n "$BOOT_CMDLINE" ]; then
+      echo -e "options\t$BOOT_CMDLINE"
+    else
+      ROOT=$(awk '($2 == "/"){print $1}' /etc/mtab)
+      ROOT_UUID=$(blkid -o udev $ROOT | awk -F= '/^ID_FS_UUID=/ { print $2 }')
+      echo -e "options\tloglevel=3 root=UUID=${ROOT_UUID} ro"
+    fi
   }
 
   new_entry $1 $2 > /boot/loader/entries/lunar-$2.conf
