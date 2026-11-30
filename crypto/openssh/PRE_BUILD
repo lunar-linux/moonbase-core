@@ -4,4 +4,8 @@ default_pre_build &&
 sedit '/^install:/s/ host-key / /' Makefile.in &&
 
 # don't allow root login by default
-sedit 's/^#PermitRootLogin.*/PermitRootLogin prohibit-password/' sshd_config
+sedit 's/^#PermitRootLogin.*/PermitRootLogin prohibit-password/' sshd_config &&
+
+# read drop-ins first (sshd keeps the first value it sees), e.g. from cloud-init
+sedit '/^#Port 22$/i Include /etc/ssh/sshd_config.d/*.conf\n' sshd_config &&
+grep -q '^Include /etc/ssh/sshd_config.d/\*.conf$' sshd_config
