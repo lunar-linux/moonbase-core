@@ -3,7 +3,6 @@ depends meson
 depends kmod
 depends dbus
 depends libcap
-depends intltool
 depends gperf
 depends util-linux
 depends kbd
