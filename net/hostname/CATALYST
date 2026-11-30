@@ -1,0 +1,6 @@
+# inetutils and net-tools used to install /usr/bin/hostname too. Upgrading
+# or removing them deletes the file; fix reinstalls hostname when it's gone.
+on_install inetutils fix
+on_remove  inetutils fix
+on_install net-tools fix
+on_remove  net-tools fix

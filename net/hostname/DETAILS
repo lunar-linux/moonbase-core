@@ -1,0 +1,17 @@
+          MODULE=hostname
+         VERSION=3.25
+          SOURCE=${MODULE}_$VERSION.tar.xz
+      SOURCE_URL=https://deb.debian.org/debian/pool/main/h/hostname/
+      SOURCE_VFY=sha256:5bb5d1be011158090157c9e7587ae5606c262a5020ecdc5caac6686b9910592e
+SOURCE_DIRECTORY=$BUILD_DIRECTORY/$MODULE
+        WEB_SITE=https://salsa.debian.org/meskes/hostname
+         ENTERED=20261130
+         UPDATED=20261130
+           SHORT="Show or set the system's host name"
+
+cat << EOF
+Debian's hostname utility, as shipped by Debian and Ubuntu. It shows or
+sets the host name and supports -f (FQDN), -s (short name), -d (DNS
+domain), -i and -I (addresses). It also installs dnsdomainname,
+domainname, nisdomainname and ypdomainname.
+EOF
