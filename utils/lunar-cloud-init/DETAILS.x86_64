@@ -1,12 +1,12 @@
           MODULE=lunar-cloud-init
-         VERSION=0.1.0
+         VERSION=0.2.0
           SOURCE=$MODULE-$VERSION-x86_64.tar.xz
       SOURCE_URL=https://github.com/lunar-linux/lunar-cloud-init/releases/download/v$VERSION/
 SOURCE_DIRECTORY=$BUILD_DIRECTORY/$MODULE-$VERSION-x86_64
-      SOURCE_VFY=sha256:78230456c991758852cfa2deaef88f28a2aa5619c4775e4a902b014783a853cb
+      SOURCE_VFY=sha256:5b265af280e8648fb5ef822da5f2e349bdc198e569cfcfcc38fe05cf3350acfc
         WEB_SITE=https://github.com/lunar-linux/lunar-cloud-init
          ENTERED=20261129
-         UPDATED=20261129
+         UPDATED=20261130
            SHORT="cloud-init compatible first-boot provisioning (NoCloud, Proxmox)"
 
 GARBAGE=off
