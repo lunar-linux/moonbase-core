@@ -1,0 +1,6 @@
+depends shadow
+depends util-linux
+depends e2fsprogs
+depends openssh
+depends sudo
+depends systemd

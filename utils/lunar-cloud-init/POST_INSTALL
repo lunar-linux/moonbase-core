@@ -1,0 +1,2 @@
+# enable per the shipped preset; inert without a NoCloud seed
+systemctl preset cloud-init.target cloud-init-local.service cloud-init.service cloud-final.service

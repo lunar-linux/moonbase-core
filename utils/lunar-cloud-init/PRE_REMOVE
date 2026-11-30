@@ -1,0 +1,1 @@
+systemctl disable cloud-init.target cloud-init-local.service cloud-init.service cloud-final.service
