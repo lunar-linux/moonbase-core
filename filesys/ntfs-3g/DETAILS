@@ -1,11 +1,11 @@
          MODULE=ntfs-3g
-        VERSION=2026.9.28
+        VERSION=2026.11.30
          SOURCE=${MODULE}-$VERSION.tar.gz
 SOURCE_URL_FULL=https://github.com/tuxera/ntfs-3g/archive/refs/tags/$VERSION.tar.gz
-     SOURCE_VFY=sha256:8a75293f07bf40df5701d296de32a4cb0e46d6ae135abb4f41b438df9868a390
+     SOURCE_VFY=sha256:3a86ffaac5a10aa7f432de43b30be25777c233ec3108d1b2787ca004f7a467d3
        WEB_SITE=http://www.tuxera.com/community/ntfs-3g-download
         ENTERED=20070621
-        UPDATED=20260929
+        UPDATED=20261201
           SHORT="NTFS driver for Linux"
 
 cat << EOF
