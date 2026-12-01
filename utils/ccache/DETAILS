@@ -1,11 +1,11 @@
     MODULE=ccache
-   VERSION=4.14.3
+   VERSION=4.14.4
     SOURCE=$MODULE-$VERSION.tar.gz
 SOURCE_URL=https://github.com/ccache/ccache/releases/download/v$VERSION
-SOURCE_VFY=sha256:d50587abd5b787a7ba48cb1d76f7a4f09036e0181e742fc7383a8b154d73f0ba
+SOURCE_VFY=sha256:8363eae5113ba3d11671fc71ef12f80bcd4c7fa68b5caf9a3ac184f8b9c03da1
   WEB_SITE=https://ccache.dev/
    ENTERED=20020701
-   UPDATED=20261109
+   UPDATED=20261201
      SHORT="A compiler cache"
 
 cat << EOF
