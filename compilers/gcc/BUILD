@@ -76,4 +76,4 @@ install -m0755 {${SCRIPT_DIRECTORY},$DESTDIR/usr/bin}/c99 &&
 rm -f $DESTDIR/usr/lib/gcc/$BUILD/$VERSION/include-fixed/freetype
 
 prepare_install &&
-cp -rfv --remove-destination $DESTDIR/* /
+cp -arfv --remove-destination $DESTDIR/* /
