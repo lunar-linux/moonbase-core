@@ -1,0 +1,14 @@
+          MODULE=go-bootstrap
+         VERSION=1.24.6
+          SOURCE=go$VERSION.linux-amd64.tar.gz
+SOURCE_DIRECTORY=$BUILD_DIRECTORY/go
+      SOURCE_URL=https://go.dev/dl
+      SOURCE_VFY=sha256:bbca37cc395c974ffa4893ee35819ad23ebb27426df87af92e93a9ec66ef8712
+        WEB_SITE=https://golang.org/
+         ENTERED=20140606
+         UPDATED=20260219
+           SHORT="A prebuilt Go compiler and tools"
+
+cat << EOF
+Prebuilt compiler and tools for bootstrapping the Go compiler from Google.
+EOF
