@@ -1,7 +1,36 @@
+# Merged /usr: /bin, /lib and /sbin are symlinks into /usr
+MERGED_USR=0
+if [ -L /lib ] && [ "$(readlink /lib)" = "usr/lib" ]; then
+  MERGED_USR=1
+fi &&
+
 prepare_install &&
 
+# prepare_install removes the /bin, /lib and /sbin symlinks on merged
+# /usr (this module owns them). Forget the command paths hashed through
+# them and put them back before anything else runs.
+hash -r &&
+if [ "$MERGED_USR" -eq 1 ]; then
+  mkdir -p /usr/{bin,lib,sbin} &&
+  ln -snf usr/bin  /bin &&
+  ln -snf usr/lib  /lib &&
+  ln -snf usr/sbin /sbin &&
+  case "$(uname -m)" in
+    x86_64)
+      ln -snf usr/lib /lib64 &&
+      ln -snf lib     /usr/lib64
+      ;;
+    i686)
+      ln -snf usr/lib /lib32 &&
+      ln -snf lib     /usr/lib32
+      ;;
+  esac
+else
+  mkdir -p /{bin,lib,sbin}
+fi &&
+
 # / Requirements
-mkdir -p /{bin,boot,dev,etc,lib,media,mnt,opt,sbin,srv,tmp,usr,var} &&
+mkdir -p /{boot,dev,etc,media,mnt,opt,srv,tmp,usr,var} &&
 
 # / Specific Options
 mkdir -p /{home,root} &&
