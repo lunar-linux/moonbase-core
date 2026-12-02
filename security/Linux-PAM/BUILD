@@ -58,7 +58,9 @@ done &&
 chmod 4711 /sbin/unix_chkpwd &&
 chmod 4711 /sbin/pam_timestamp_check &&
 
-install -Dm644 modules/pam_namespace/pam_namespace.service $(pkg-config systemd --variable=systemdsystemunitdir)/pam_namespace.service &&
+# pkg-config prints nothing before systemd is installed (ISO stage1)
+UNITDIR=$(pkg-config systemd --variable=systemdsystemunitdir 2>/dev/null || true) &&
+install -Dm644 modules/pam_namespace/pam_namespace.service ${UNITDIR:-/usr/lib/systemd/system}/pam_namespace.service &&
 
 # Module documents are nice
 if [ ! -d /usr/share/doc/Linux-PAM/txt ]; then
