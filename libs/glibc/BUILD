@@ -12,12 +12,24 @@ if [[ "$LDFLAGS" == *-s* ]]; then
   STRIP=y
 fi &&
 
+# Merged /usr: /lib, /lib64 and /sbin are symlinks into /usr
+MERGED_USR=0
+if [ -L /lib ] && [ "$(readlink /lib)" = "usr/lib" ]; then
+  MERGED_USR=1
+fi &&
+
 mkdir -p $SOURCE_DIRECTORY/glibc-build &&
 cd $SOURCE_DIRECTORY/glibc-build &&
 
 echo "slibdir=/usr/lib" >> configparms &&
-echo "rtlddir=/lib" >> configparms &&
-echo "sbindir=/usr/bin" >> configparms &&
+if [ "$MERGED_USR" -eq 1 ]; then
+  echo "rtlddir=/usr/lib" >> configparms &&
+  echo "sbindir=/usr/sbin" >> configparms &&
+  echo "rootsbindir=/usr/sbin" >> configparms
+else
+  echo "rtlddir=/lib" >> configparms &&
+  echo "sbindir=/usr/bin" >> configparms
+fi &&
 
 ../configure --prefix=/usr             \
              --infodir=/usr/share/info \
@@ -53,14 +65,29 @@ make info &&
 
 _GLIBC_ROOT="$SOURCE_DIRECTORY/__glibcdest" &&
 
-mkdir -p $_GLIBC_ROOT/{lib,usr/lib} &&
+# The staging tree must mirror the live layout: a real lib/ here would
+# replace the /lib symlink when copied with --remove-destination.
+if [ "$MERGED_USR" -eq 1 ]; then
+  mkdir -p $_GLIBC_ROOT/usr/{lib,bin,sbin} &&
+  ln -s usr/lib $_GLIBC_ROOT/lib &&
 
-if [ "$(arch)" == "x86_64" ]; then
-  ln -s lib $_GLIBC_ROOT/lib64 &&
-  ln -s lib $_GLIBC_ROOT/usr/lib64
+  if [ "$(arch)" == "x86_64" ]; then
+    ln -s usr/lib $_GLIBC_ROOT/lib64 &&
+    ln -s lib     $_GLIBC_ROOT/usr/lib64
+  else
+    ln -s usr/lib $_GLIBC_ROOT/lib32 &&
+    ln -s lib     $_GLIBC_ROOT/usr/lib32
+  fi
 else
-  ln -s lib $_GLIBC_ROOT/lib32 &&
-  ln -s lib $_GLIBC_ROOT/usr/lib32
+  mkdir -p $_GLIBC_ROOT/{lib,usr/lib} &&
+
+  if [ "$(arch)" == "x86_64" ]; then
+    ln -s lib $_GLIBC_ROOT/lib64 &&
+    ln -s lib $_GLIBC_ROOT/usr/lib64
+  else
+    ln -s lib $_GLIBC_ROOT/lib32 &&
+    ln -s lib $_GLIBC_ROOT/usr/lib32
+  fi
 fi &&
 
 make install_root="$_GLIBC_ROOT" install &&
