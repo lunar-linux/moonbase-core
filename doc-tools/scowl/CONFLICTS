@@ -1,0 +1,3 @@
+if module_installed yawl; then
+  lrm yawl
+fi
