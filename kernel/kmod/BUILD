@@ -4,6 +4,7 @@ OPTS+=" --with-zlib \
 
 ./configure --prefix=/usr     \
             --libdir=/usr/lib \
+            --sysconfdir=/etc \
             --datarootdir=/usr/share \
             --includedir=/usr/include \
             $OPTS  &&
