@@ -1,14 +1,20 @@
-# Update fixed headers
-/usr/libexec/gcc/$(arch)-pc-linux-gnu/$(installed_version gcc)/install-tools/mkheaders
+# Update fixed headers (gcc isn't installed yet while bootstrapping)
+MKHEADERS=/usr/libexec/gcc/$(arch)-pc-linux-gnu/$(installed_version gcc)/install-tools/mkheaders
+if [ -x "$MKHEADERS" ]; then
+  "$MKHEADERS"
+fi
 
 # If upgrading from an earlier version, probably need to fix libxcrypt
 # because /usr/lib/libcrypt.so and /usr/include/crypt.so stand a good
-# chance of disappearing
-lunar fix perl
-lunar fix libxcrypt
+# chance of disappearing. Then everything in core it links with because
+# we're going from libcrypt.so.1 to libcrypt.so.2. While bootstrapping,
+# skip what isn't installed yet.
+for _mod in perl libxcrypt shadow Linux-PAM util-linux openssh systemd; do
+  if module_installed $_mod; then
+    lunar fix $_mod
+  fi
+done
 
-# and then everything in core it links with because we're going from
-# libcrypt.so.1 to libcrypt.so.2
-lunar fix shadow Linux-PAM util-linux openssh systemd
-
-lin -c timezone-data
+if module_installed timezone-data; then
+  lin -c timezone-data
+fi
