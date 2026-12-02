@@ -1,5 +1,8 @@
+# pkg-config prints nothing before systemd is installed (ISO stage1)
+UNITDIR=$(pkg-config systemd --variable=systemdsystemunitdir 2>/dev/null)
+
 OPTS+=" --with-udev_prefix=/usr \
-        --with-systemdsystemunitdir=$(pkg-config systemd --variable=systemdsystemunitdir)"
+        --with-systemdsystemunitdir=${UNITDIR:-/usr/lib/systemd/system}"
 
 OPTS+=" --libdir=/usr/lib  \
         --enable-fsadm     \
