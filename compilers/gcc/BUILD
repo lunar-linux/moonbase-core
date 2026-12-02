@@ -1,7 +1,7 @@
 # using -pipe causes spurious test-suite failures
 bad_flags -pipe &&
 
-export DESTDIR=$(pwd)/INSTALL_$VERSION &&
+export DESTDIR=$(pwd)/destdir_gcc-$VERSION &&
 mkdir $DESTDIR &&
 
 mkdir BUILD &&
