@@ -1,12 +1,12 @@
-          MODULE=installwatch
-         VERSION=0.9.4
-          SOURCE=$MODULE-$VERSION.tar.xz
-      SOURCE_URL=https://github.com/lunar-linux/installwatch/releases/download/v$VERSION
-      SOURCE_VFY=sha256:f43ecd7e305d0d5b1d1e825830926ef59de736145a4974d7a2d078d794e4efba
-        WEB_SITE=https://github.com/lunar-linux/installwatch
-         ENTERED=20011230
-         UPDATED=20240810
-           SHORT="utility for tracking files from installation of software"
+    MODULE=installwatch
+   VERSION=0.9.5
+    SOURCE=$MODULE-$VERSION.tar.xz
+SOURCE_URL=https://github.com/lunar-linux/installwatch/releases/download/v$VERSION
+SOURCE_VFY=sha256:278579a0a3ce2bdc70dc42051e859b1747042977ce5cb1a7b51f29b3858a0937
+  WEB_SITE=https://github.com/lunar-linux/installwatch
+   ENTERED=20011230
+   UPDATED=20261202
+     SHORT="utility for tracking files from installation of software"
 
 cat << EOF
 Installwatch is a simple utility which keeps track of which files are
