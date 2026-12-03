@@ -2,13 +2,11 @@
 if [ -n "$RECONFIGURE" ]; then
   LANGUAGES=$(get_module_config LANGUAGES) &&
   if [ -z "$LANGUAGES" ]; then
-    LANGUAGES=${LANGUAGES:=c++,fortran}
+    LANGUAGES=${LANGUAGES:=c++,fortran,go}
   fi &&
 
   if query "Do you want to select additional compiler languages ? " n; then
     OPTIONS=(
-      "d"       "D"             "off"
-      "go"      "Go"            "off"
       "objc"    "Objective C"   "off"
       "obj-c++" "Objective C++" "off"
       "lto"     "Link-Time Optimizer"  "on"
@@ -20,12 +18,12 @@ if [ -n "$RECONFIGURE" ]; then
                     0 0 0                                         \
                    "${OPTIONS[@]}"` &&
 
-    LANGUAGES="c++,fortran,$(echo $RESULT | sed 's/ /,/g')" &&
+    LANGUAGES="c++,fortran,go,$(echo $RESULT | sed 's/ /,/g')" &&
     set_module_config LANGUAGES "$LANGUAGES"
   else
     LANGUAGES=$(get_module_config LANGUAGES) &&
     if [ -z "$LANGUAGES" ]; then
-      LANGUAGES=${LANGUAGES:=c++,fortran}
+      LANGUAGES=${LANGUAGES:=c++,fortran,go}
     fi &&
     set_module_config LANGUAGES "$LANGUAGES"
   fi

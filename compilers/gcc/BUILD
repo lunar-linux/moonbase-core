@@ -7,7 +7,7 @@ mkdir $DESTDIR &&
 mkdir BUILD &&
 cd BUILD &&
 
-LANGUAGES="${LANGUAGES:=c++,fortran}" &&
+LANGUAGES="${LANGUAGES:=c++,fortran,go}" &&
 
 OPTS+=" --build=$BUILD                \
         --host=$BUILD                 \
