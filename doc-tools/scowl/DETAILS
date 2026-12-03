@@ -1,0 +1,18 @@
+          MODULE=scowl
+         VERSION=2026.02.25
+          SOURCE=wordlist-en_US-large-$VERSION.zip
+      SOURCE_URL=$SFORGE_URL/wordlist/speller/$VERSION
+      SOURCE_VFY=sha256:c2ba43fe14ca790b3eac8c8e4423b57d373a04483e89c541323569df00752c8c
+        WEB_SITE=https://wordlist.aspell.net
+         ENTERED=20261202
+         UPDATED=20261202
+           SHORT="English word list for /usr/share/dict"
+
+cat << EOF
+A plain English (American) word list from SCOWL, the Spell Checker
+Oriented Word Lists, now maintained as the English Speller Database.
+This is the "large" list (SCOWL size 70, about 168,000 words), with
+capitalised words, possessives and common spelling variants. It is
+installed as /usr/share/dict/words, with word.list and word.lst links
+for programs that used the old yawl list.
+EOF
