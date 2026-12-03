@@ -91,6 +91,12 @@ if [[ "$STRIP" == "y" ]]; then
        -name '*.so' -type f -exec strip $STRIP_SHARED {} + 2> /dev/null || true
 fi &&
 
+# temporary hack for transition between systemd 259 and >=260
+# ldconfig.service ran /sbin/ldconfig up to systemd 259; from 260 it
+# runs a bare "ldconfig", and systemd does not search /sbin for it
+cp -l $_GLIBC_ROOT/sbin/ldconfig $_GLIBC_ROOT/usr/bin/ldconfig &&
+# end temporary hack
+
 prepare_install &&
 
 cp -rf --remove-destination $_GLIBC_ROOT/* / &&
