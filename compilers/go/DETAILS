@@ -1,0 +1,15 @@
+            MODULE=go
+           VERSION=1.27.4
+            SOURCE=${MODULE}$VERSION.src.tar.gz
+     SOURCE_URL[0]=https://dl.google.com/go/
+     SOURCE_URL[1]=https://go.dev/dl/
+  SOURCE_DIRECTORY=$BUILD_DIRECTORY/$MODULE
+        SOURCE_VFY=sha256:73cfb8571aec0c01177687db87163d46aa20e9779672772891aa17654d9a6099
+          WEB_SITE=http://golang.org/
+           ENTERED=20140606
+           UPDATED=20261112
+             SHORT="Compiler and tools for the Go programming language from Google"
+
+cat << EOF
+Compiler and tools for the Go programming language from Google.
+EOF

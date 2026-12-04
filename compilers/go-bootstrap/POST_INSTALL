@@ -1,0 +1,4 @@
+# add the symlinks to /usr/bin
+for f in /usr/lib/go$(lvu version go-bootstrap | cut -d. -f1,2)/bin/*; do
+   ln -sf $f /usr/bin/
+done
