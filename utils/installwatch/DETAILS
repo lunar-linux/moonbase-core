@@ -1,11 +1,11 @@
     MODULE=installwatch
-   VERSION=0.9.5
+   VERSION=0.9.6
     SOURCE=$MODULE-$VERSION.tar.xz
 SOURCE_URL=https://github.com/lunar-linux/installwatch/releases/download/v$VERSION
-SOURCE_VFY=sha256:278579a0a3ce2bdc70dc42051e859b1747042977ce5cb1a7b51f29b3858a0937
+SOURCE_VFY=sha256:38846aa7af65f435aa7d86e5ec50f36c9db9adbae1b55abaa8d7ddef38965540
   WEB_SITE=https://github.com/lunar-linux/installwatch
    ENTERED=20011230
-   UPDATED=20261202
+   UPDATED=20261203
      SHORT="utility for tracking files from installation of software"
 
 cat << EOF
