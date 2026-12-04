@@ -1,11 +1,11 @@
     MODULE=wpa_supplicant
-   VERSION=2.12
+   VERSION=2.12.1
     SOURCE=$MODULE-$VERSION.tar.gz
 SOURCE_URL=https://w1.fi/releases/
-SOURCE_VFY=sha256:08e23937e16d0155e55cab2b51f51fbe10d80a1aa91c4e15442645059b737ef6
+SOURCE_VFY=sha256:0685fa6cdc89e22e0c90d94f6ae90b12c8f52dbfc41178d61336950e3c8d23da
   WEB_SITE=http://hostap.epitest.fi/wpa_supplicant
    ENTERED=20041019
-   UPDATED=20260809
+   UPDATED=20261204
      SHORT="WPA key management for Linux"
 
 cat << EOF
