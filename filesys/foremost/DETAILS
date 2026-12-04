@@ -1,12 +1,13 @@
-          MODULE=foremost
-         VERSION=1.5.7
-          SOURCE=$MODULE-$VERSION.tar.gz
-      SOURCE_URL=http://foremost.sourceforge.net/pkg/
-      SOURCE_VFY=sha1:c26d68990d7bd5245d5f7dc83c9217642a7a2056
-        WEB_SITE=http://foremost.sourceforge.net/
-         ENTERED=20060207
-         UPDATED=20101106
-           SHORT="data carving / recovery tool"
+    MODULE=foremost
+   VERSION=1.5.7
+    SOURCE=$MODULE-$VERSION.tar.gz
+SOURCE_URL=https://foremost.sourceforge.net/pkg/
+SOURCE_VFY=sha256:502054ef212e3d90b292e99c7f7ac91f89f024720cd5a7e7680c3d1901ef5f34
+  WEB_SITE=http://foremost.sourceforge.net/
+   ENTERED=20060207
+   UPDATED=20101106
+     SHORT="data carving / recovery tool"
+
 cat << EOF
 Foremost is a console program to recover files based on their headers,
 footers, and internal data structures. This process is commonly referred
