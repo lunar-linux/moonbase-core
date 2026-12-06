@@ -1,3 +1,16 @@
+# The release tarball carries a prebuilt static binary and, in src/, the
+# vendored source it was built from. When the optional go dependency is
+# enabled, build it from that source instead (offline, same flags as the
+# release).
+if in_depends $MODULE go; then
+  (
+    cd src &&
+    CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS=-mod=vendor GOCACHE=$SOURCE_DIRECTORY/.gocache \
+      go build -trimpath -buildvcs=false -ldflags "-s -w -X main.version=$VERSION" \
+      -o ../usr/bin/cloud-init ./cmd/cloud-init
+  ) || return 1
+fi &&
+
 prepare_install &&
 
 install -D -m755 usr/bin/cloud-init /usr/bin/cloud-init &&

@@ -1,12 +1,12 @@
           MODULE=lunar-cloud-init
-         VERSION=0.2.0
+         VERSION=0.3.0
           SOURCE=$MODULE-$VERSION-x86_64.tar.xz
       SOURCE_URL=https://github.com/lunar-linux/lunar-cloud-init/releases/download/v$VERSION/
 SOURCE_DIRECTORY=$BUILD_DIRECTORY/$MODULE-$VERSION-x86_64
-      SOURCE_VFY=sha256:5b265af280e8648fb5ef822da5f2e349bdc198e569cfcfcc38fe05cf3350acfc
+      SOURCE_VFY=sha256:30e302fc939d3f3e972f9d316aaf4ed5e867e4e56e0dcf8108d307c4c5b37aca
         WEB_SITE=https://github.com/lunar-linux/lunar-cloud-init
          ENTERED=20261129
-         UPDATED=20261130
+         UPDATED=20261206
            SHORT="cloud-init compatible first-boot provisioning (NoCloud, Proxmox)"
 
 GARBAGE=off
@@ -18,6 +18,6 @@ users, passwords, SSH keys, hostname, network (systemd-networkd) and root
 filesystem growth. It provides /usr/bin/cloud-init with upstream's commands,
 file layout and systemd units, and does nothing on systems without a seed.
 
-This module installs a prebuilt static binary; the Go source, from which it
-can be rebuilt with the go module, is published with every release.
+This module installs the prebuilt static binary from the release, or, when
+the go module is installed, builds it from the source shipped alongside.
 EOF

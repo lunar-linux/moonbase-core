@@ -4,3 +4,4 @@ depends e2fsprogs
 depends openssh
 depends sudo
 depends systemd
+optional_depends go "" "" "to build cloud-init from source instead of installing the prebuilt binary" n
