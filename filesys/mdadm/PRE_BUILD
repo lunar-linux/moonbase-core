@@ -1,4 +1,9 @@
 default_pre_build &&
 
 # disable werror
-sedit "s:-Werror::" Makefile
+sedit "s:-Werror::" Makefile &&
+
+# the monitor exits ("No mail address or alert command") unless mdadm.conf
+# has MAILADDR or PROGRAM: alert to the journal (syslog) instead, so
+# mdmonitor.service (started by udev for RAID arrays) runs out of the box
+sedit "s:^ExecStart=BINDIR/mdadm --monitor --scan$:& --syslog:" systemd/mdmonitor.service
