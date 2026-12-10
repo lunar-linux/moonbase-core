@@ -34,7 +34,8 @@ OPTS+=" --build=$BUILD                \
         --disable-libssp              \
         --disable-multilib            \
         --disable-libstdcxx-pch       \
-        --disable-libunwind-exceptions"
+        --disable-libunwind-exceptions \
+        --disable-fixincludes"
 
 ../configure $OPTS &&
 
@@ -72,8 +73,10 @@ ln -sf gcc $DESTDIR/usr/bin/cc &&
 install -m0755 {${SCRIPT_DIRECTORY},$DESTDIR/usr/bin}/c89 &&
 install -m0755 {${SCRIPT_DIRECTORY},$DESTDIR/usr/bin}/c99 &&
 
-# remove the offending broken freetype link
-rm -f $DESTDIR/usr/lib/gcc/$BUILD/$VERSION/include-fixed/freetype
-
 prepare_install &&
+
+# clear out headers that earlier mkheaders runs (glibc POST_INSTALL) left
+# behind untracked; the install below recreates the directory as shipped
+rm -rf /usr/lib/gcc/$BUILD/$VERSION/include-fixed &&
+
 cp -arfv --remove-destination $DESTDIR/* /
