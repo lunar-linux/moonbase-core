@@ -1,9 +1,3 @@
-# Update fixed headers (gcc isn't installed yet while bootstrapping)
-MKHEADERS=/usr/libexec/gcc/$(arch)-pc-linux-gnu/$(installed_version gcc)/install-tools/mkheaders
-if [ -x "$MKHEADERS" ]; then
-  "$MKHEADERS"
-fi
-
 # If upgrading from an earlier version, probably need to fix libxcrypt
 # because /usr/lib/libcrypt.so and /usr/include/crypt.so stand a good
 # chance of disappearing. Then everything in core it links with because
