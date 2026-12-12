@@ -1,12 +1,12 @@
           MODULE=gawk
-         VERSION=5.4.0
+         VERSION=5.4.2
           SOURCE=$MODULE-$VERSION.tar.xz
    SOURCE_URL[0]=$GNU_URL/$MODULE
    SOURCE_URL[1]=https://ftp.gnu.org/pub/gnu/$MODULE
-      SOURCE_VFY=sha256:3dd430f0cd3b4428c6c3f6afc021b9cd3c1f8c93f7a688dc268ca428a90b4ac1
+      SOURCE_VFY=sha256:b95e4909533b5f988c6b5e5539b3b3ddf76e7d7df02ca2e5b5b7d6f62db78e6a
         WEB_SITE=https://www.gnu.org/software/gawk/gawk.html
          ENTERED=20010922
-         UPDATED=20260224
+         UPDATED=20261212
            SHORT="A free version of awk"
 
 cat << EOF
