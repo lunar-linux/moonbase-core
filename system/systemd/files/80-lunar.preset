@@ -1,0 +1,48 @@
+# Lunar Linux preset policy: what a new system has enabled. systemctl
+# preset-all applies it when lunar-install sets up a disk, and systemd
+# applies it on the first boot of the cloud image. The first matching line
+# wins: this file comes before systemd's own 90-systemd.preset, and
+# 99-default-disable.preset turns off everything that no file lists.
+#
+# Units that only some systems need stay off here. lunar-install enables
+# them when the new system uses them:
+#   mdmonitor-oneshot.timer mdcheck_start.timer mdcheck_continue.timer
+#                                   with md arrays (/etc/mdadm.conf)
+#   xfs_scrub_all.timer             with xfs filesystems
+# Off on purpose:
+#   systemd-sysupdate*              Lunar ships no sysupdate.d definitions:
+#                                   the timers fail every time they run
+#   e2scrub_all.timer, e2scrub_reap.service
+#                                   only checks ext4 on LVM snapshots
+#   sudo_logsrvd.service            sudo's network log server
+#   lvm.service, dm-event.service   LVM activates volume groups from its
+#                                   udev rule; dracut does it for the root
+#   wpa_supplicant.service, sshd.socket
+#                                   enable them when needed (sshd.service
+#                                   is the default way to run sshd)
+
+# systemd units that 90-systemd.preset doesn't list
+enable systemd-oomd.service
+enable systemd-oomd.socket
+enable systemd-factory-reset.socket
+enable systemd-imdsd.socket
+enable systemd-storage-block.socket
+enable systemd-storage-fs.socket
+enable systemd-sysext.socket
+enable systemd-udev-load-credentials.service
+enable systemd-userdb-load-credentials.service
+
+# initramfs (dracut)
+enable dracut-initqueue.service
+enable dracut-shutdown.service
+
+# storage
+# dmeventd starts when LVM first asks for it (thin pools, mirrors)
+enable dm-event.socket
+enable fstrim.timer
+enable uuidd.socket
+
+# remote access and firewall
+enable sshd.service
+enable sshd-keys.service
+enable iptables.service
