@@ -39,6 +39,6 @@ fi &&
 
 prepare_install &&
 
-cp -rf --remove-destination $_DESTDIR/* / &&
+install_destdir $_DESTDIR &&
 
 gather_docs GPL* LICEN* WHENCE
