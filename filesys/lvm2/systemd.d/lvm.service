@@ -1,8 +1,10 @@
 [Unit]
 Description=Linux Volume Manager Activation
 DefaultDependencies=no
-Requires=systemd-udev-settle.service
-After=systemd-udev-settle.service
+# No systemd-udev-settle (deprecated; it holds up every boot): LVM
+# activates a volume group from its udev rule (69-dm-lvm.rules) once all
+# of its disks have appeared, so this only catches what is already there
+After=systemd-udev-trigger.service
 Before=basic.target shutdown.target
 Conflicts=shutdown.target
 
