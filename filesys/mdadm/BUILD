@@ -9,6 +9,10 @@ prepare_install &&
 make BINDIR=/usr/sbin UDEVDIR=/usr/lib/udev SYSTEMD_DIR=/usr/lib/systemd/system \
      install install-systemd &&
 
+# mdadm also reads /etc/mdadm.conf.d/*.conf: report events to the journal
+install -Dm0644 $SCRIPT_DIRECTORY/files/report-to-journal.conf \
+                /etc/mdadm.conf.d/report-to-journal.conf &&
+
 # Some non-usr-merged systems considerations
 if [[ ! -L /bin ]]; then
   ln -sfv /usr/sbin/mdadm /bin/ &&
