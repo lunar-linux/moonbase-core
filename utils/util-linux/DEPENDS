@@ -2,7 +2,6 @@ depends ncurses
 depends shadow
 depends zlib
 depends findutils
-depends cpio
 
 optional_depends python  "--with-python=3" "" "for Python 3 support" y
 optional_depends sqlite  "--enable-liblastlog2" "--disable-liblastlog2" \
