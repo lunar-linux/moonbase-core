@@ -1,12 +1,12 @@
          MODULE=vim
-        VERSION=9.2.0600
+        VERSION=9.2.1286
           MAJOR=92
          SOURCE=$MODULE-$VERSION.tar.gz
 SOURCE_URL_FULL=https://github.com/vim/vim/archive/v$VERSION.tar.gz
-     SOURCE_VFY=sha256:9bbfe0be244dbd57d2b0f9a3749e3504d215185376bbddfc3ad6420c113b4be1
+     SOURCE_VFY=sha256:fc5283b5cb3addcafa0e529756ff88d3f169bc6bf180a239f4031e0b3797e7cb
        WEB_SITE=https://github.com/vim/vim/
         ENTERED=20010922
-        UPDATED=20260609
+        UPDATED=20261212
           SHORT="Improved version of vi"
 
 cat << EOF
