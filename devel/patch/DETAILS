@@ -1,12 +1,12 @@
        MODULE=patch
-      VERSION=2.8
+      VERSION=2.8.1
        SOURCE=$MODULE-$VERSION.tar.gz
 SOURCE_URL[0]=$GNU_URL/$MODULE
 SOURCE_URL[1]=ftp://ftp.gnu.org/pub/gnu/$MODULE
-   SOURCE_VFY=sha256:308a4983ff324521b9b21310bfc2398ca861798f02307c79eb99bb0e0d2bf980
+   SOURCE_VFY=sha256:0f7b43c7ea450c5d3e9eaf8301177628bc0171d580b2bd6a72822409767144ff
      WEB_SITE=http://www.gnu.org/software/patch/patch.html
       ENTERED=20010922
-      UPDATED=20260609
+      UPDATED=20261212
         SHORT="Patch applies a patch to a file"
 
 cat << EOF
