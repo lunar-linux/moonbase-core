@@ -124,8 +124,11 @@ fi &&
 
 # temporary hack for transition between systemd 259 and >=260
 # ldconfig.service ran /sbin/ldconfig up to systemd 259; from 260 it
-# runs a bare "ldconfig", and systemd does not search /sbin for it
-cp -l $_GLIBC_ROOT/sbin/ldconfig $_GLIBC_ROOT/usr/bin/ldconfig &&
+# runs a bare "ldconfig", and systemd does not search /sbin for it.
+# On merged /usr ldconfig is already in /usr/sbin, which systemd searches.
+if [ "$MERGED_USR" -eq 0 ]; then
+  cp -l $_GLIBC_ROOT/sbin/ldconfig $_GLIBC_ROOT/usr/bin/ldconfig
+fi &&
 # end temporary hack
 
 prepare_install &&
