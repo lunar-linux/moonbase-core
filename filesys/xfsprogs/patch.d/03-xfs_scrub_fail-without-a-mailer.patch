@@ -1,0 +1,21 @@
+xfs_scrub_fail: without sendmail, there is nobody to mail
+
+The failure units of xfs_scrub_all and xfs_scrub@ mail the failed run to
+root. On a system without a mail server they failed as well, which left
+an extra failed unit next to the one that matters.
+
+--- a/scrub/xfs_scrub_fail.in
++++ b/scrub/xfs_scrub_fail.in
+@@ -18,8 +18,10 @@
+ 
+ mailer="$(command -v sendmail)"
+ if [ ! -x "${mailer}" ]; then
+-	echo "${mailer}: Mailer program not found."
+-	exit 1
++	# Without a mail server there is nobody to mail: the failed unit and
++	# its log in the journal are the report
++	echo "sendmail not found: not mailing the ${service} failure to ${recipient}."
++	exit 0
+ fi
+ 
+ fail_mail_mntpoint() {

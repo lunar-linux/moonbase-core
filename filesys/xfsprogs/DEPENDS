@@ -7,3 +7,5 @@ optional_depends gettext \
                  "--enable-gettext=yes" \
                  "--enable-gettext=no" \
                  "for alternate language support"
+
+optional_depends python-dbus "" "" "for xfs_scrub_all, the weekly check of every xfs filesystem" n
