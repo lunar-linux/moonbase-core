@@ -1,11 +1,11 @@
     MODULE=xfsprogs
-   VERSION=7.0.1
+   VERSION=7.3.0
     SOURCE=$MODULE-$VERSION.tar.xz
 SOURCE_URL=https://www.kernel.org/pub/linux/utils/fs/xfs/xfsprogs/
-SOURCE_VFY=sha256:4a8ca83a7acb8cd92c997d63b69ae64f170056b366a2924a753e47d4bb4b8b06
+SOURCE_VFY=sha256:310c11e9e1d336064921cc123de5c84a331d5abe3c3b82aeadb89a191d34b449
   WEB_SITE=https://xfs.wiki.kernel.org
    ENTERED=20020110
-   UPDATED=20261130
+   UPDATED=20261210
      SHORT="Required utilities for the XFS file system"
 PSAFE=no
 
