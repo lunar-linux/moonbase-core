@@ -5,7 +5,7 @@ SOURCE_URL=$KERNEL_URL/pub/linux/utils/$MODULE/v${VERSION::4}
 SOURCE_VFY=sha256:fbd62a100ab7bb8746ba0661255c3c48185b1e9021507c624da01fbc696330ec
   WEB_SITE=https://github.com/util-linux/util-linux
    ENTERED=20010922
-   UPDATED=20261012
+   UPDATED=20261213
      SHORT="Essential utilities for any Linux box"
 
 cat << EOF
