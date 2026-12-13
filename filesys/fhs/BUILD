@@ -5,6 +5,7 @@ mkdir -p /{bin,boot,dev,etc,lib,media,mnt,opt,sbin,srv,tmp,usr,var} &&
 
 # / Specific Options
 mkdir -p /{home,root} &&
+chmod 0700 /root &&
 
 # /etc Requirements
 mkdir -p /etc/opt &&
@@ -32,6 +33,7 @@ mkdir -p /usr/share/games &&
 
 # /var Requirements
 mkdir -p /var/{cache,lib,local,log,opt,spool,tmp} &&
+chmod 1777 /tmp /var/tmp &&
 # /var Systemd addition
 ln -sfT ../run /var/run &&
 ln -sfT ../run/lock /var/lock &&
