@@ -39,7 +39,7 @@ fi &&
 # end temporary hack
 # TODO: implement full /bin -> /usr/bin and /sbin -> /usr/sbin merge
 # TODO: then also implement /usr/sbin -> /usr/bin merge
-chmod 700 _pkg/usr/bin/wall &&
+chmod 2755 _pkg/usr/bin/wall &&
 chmod 4711 _pkg/usr/bin/newgrp &&
 if [ -f _pkg/usr/bin/chsh ]; then
   chmod 4711 _pkg/usr/bin/{chsh,chfn}
