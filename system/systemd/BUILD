@@ -42,6 +42,12 @@ fi &&
 
 ninja -C $MODULE-$VERSION/ install &&
 
+# Lunar's preset policy (files/80-lunar.preset): what preset-all enables
+# on a new system; everything else stays off
+install -m 0644 $SCRIPT_DIRECTORY/files/80-lunar.preset \
+                $SCRIPT_DIRECTORY/files/99-default-disable.preset \
+                /usr/lib/systemd/system-preset/ &&
+
 # Disable new naming scheme
 if [[ "$NEW_NAME_SCHEME" == "n" && ! -e /etc/udev/rules.d/80-net-setup-link.rules ]]; then
   echo "Disabled the new network interface naming scheme"

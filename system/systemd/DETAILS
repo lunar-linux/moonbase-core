@@ -5,7 +5,7 @@
        SOURCE_VFY=sha256:116432ee9dce9bfef4c7da7963c6de41899ab44197f2876ee99545707a5c7c1f
          WEB_SITE=http://www.freedesktop.org/wiki/Software/systemd
           ENTERED=20100919
-          UPDATED=20261123
+          UPDATED=20261212
             SHORT="A system and program management daemon"
 
 cat << EOF
