@@ -25,7 +25,7 @@ The package provides the following tools:
   lin    - install modules along with their dependencies
   lrm    - remove installed modules
   lvu    - query moonbase and installed module information
-  lget   - download and update the moonbase repository
+  lget   - download the source files of modules
   lvis   - lin front-end showing build output in a separate xterm
   lsh    - shell with the lunar environment loaded
 
