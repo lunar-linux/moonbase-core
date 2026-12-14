@@ -1,12 +1,12 @@
-          MODULE=dbus
-         VERSION=1.16.2
-          SOURCE=$MODULE-$VERSION.tar.xz
-      SOURCE_URL=https://dbus.freedesktop.org/releases/dbus/
-      SOURCE_VFY=sha256:0ba2a1a4b16afe7bceb2c07e9ce99a8c2c3508e5dec290dbb643384bd6beb7e2
-        WEB_SITE=http://dbus.freedesktop.org
-         ENTERED=20031219
-         UPDATED=20260520
-           SHORT="A message bus system for applications"
+    MODULE=dbus
+   VERSION=1.16.6
+    SOURCE=$MODULE-$VERSION.tar.xz
+SOURCE_URL=https://dbus.freedesktop.org/releases/dbus/
+SOURCE_VFY=sha256:b22886548ec21a2a8347b47f32f0b97ec911c4cac86c421dc1e9ac52ed4d354a
+  WEB_SITE=http://dbus.freedesktop.org
+   ENTERED=20031219
+   UPDATED=20261208
+     SHORT="A message bus system for applications"
 LUNAR_RESTART_SERVICES=off
 
 cat << EOF
