@@ -1,11 +1,11 @@
     MODULE=cryptsetup
-   VERSION=2.8.8
+   VERSION=2.8.9
     SOURCE=$MODULE-$VERSION.tar.xz
 SOURCE_URL=https://mirrors.kernel.org/pub/linux/utils/cryptsetup/v${VERSION%.*}
-SOURCE_VFY=sha256:3acfa685f2dd7fcc832e0b77bc7093aa7da554a51ce8dafbb4138eaa854eee35
+SOURCE_VFY=sha256:8667085a4f59174928948b501b4a2a68f7f1cce1cfe46170b8f40fa6534742b3
   WEB_SITE=https://gitlab.com/cryptsetup/cryptsetup
    ENTERED=20050309
-   UPDATED=20260908
+   UPDATED=20261212
      SHORT="Device-mapper crypto userspace setup tool"
 
 cat << EOF
