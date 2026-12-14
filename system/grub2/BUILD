@@ -52,5 +52,13 @@ make bashcompletiondir=/usr/share/bash-completion/completions install &&
 cd $GRUB_EFI &&
 make bashcompletiondir=/usr/share/bash-completion/completions install &&
 
+if [[ ! -d "/etc/default" ]]; then
+  mkdir -p /etc/default
+fi &&
+
+if [[ ! -f "/etc/default/grub" ]]; then
+  install -vm 644 $SCRIPT_DIRECTORY/grub /etc/default/
+fi &&
+
 # Clean up some debug files etc
 (rm -f /usr/lib/grub/{i386-pc,${_EFI_ARCH}-efi}/{*.module,*.image,kernel.exec,gdb_grub,gmodule.pl} || true)
