@@ -1,11 +1,11 @@
           MODULE=ca-certificates
-         VERSION=20250419
+         VERSION=20261130
           SOURCE=${MODULE}_$VERSION.tar.xz
       SOURCE_URL=https://cdn-fastly.deb.debian.org/debian/pool/main/c/$MODULE
-      SOURCE_VFY=sha256:33b44ef78653ecd3f0f2f13e5bba6be466be2e7da72182f737912b81798ba5d2
-        WEB_SITE=https://packages.qa.debian.org/c/ca-certificates.html
+      SOURCE_VFY=sha256:d469c8dd18e7a86ea8eb2a6ec15b7febdcc7aaf97793dcb63b4ceecb3e9a6e20
+        WEB_SITE=https://tracker.debian.org/pkg/ca-certificates
          ENTERED=20100405
-         UPDATED=20261020
+         UPDATED=20261214
            SHORT="Common CA certificates"
 
 cat << EOF
