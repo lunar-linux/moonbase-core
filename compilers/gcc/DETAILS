@@ -8,7 +8,7 @@
          SOURCE_VFY=sha256:e6738e29597f733270731aa90600f37ffdc045079dfc27ec7e8192cc81085c3e
            WEB_SITE=http://gcc.gnu.org/
             ENTERED=20020628
-            UPDATED=20260808
+            UPDATED=20261210
               SHORT="GNU compiler collection"
 
 cat << EOF

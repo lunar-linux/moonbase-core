@@ -1,11 +1,11 @@
     MODULE=libffi
-   VERSION=3.8.1
+   VERSION=3.8.3
     SOURCE=$MODULE-$VERSION.tar.gz
 SOURCE_URL=https://github.com/libffi/libffi/releases/download/v$VERSION
-SOURCE_VFY=sha256:81e879c094cc5ec3186c48510c6385ac6b3e866192e8bc71a35245703757ee40
+SOURCE_VFY=sha256:ec4eced49619165c5a18a66b00a0a501250e74eb1b0e7b6547c8beabf95a98e2
   WEB_SITE=http://sourceware.org/libffi
    ENTERED=20091102
-   UPDATED=20261123
+   UPDATED=20261212
      SHORT="A high level programming interface library"
 
 cat << EOF

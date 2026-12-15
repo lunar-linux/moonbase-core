@@ -1,14 +1,14 @@
-          MODULE=automake
-         VERSION=1.19
-          SOURCE=$MODULE-$VERSION.tar.xz
-   SOURCE_URL[0]=$GNU_URL/$MODULE
-   SOURCE_URL[1]=ftp://ftp.gnu.org/pub/gnu/$MODULE
-   SOURCE_URL[2]=ftp://sources.redhat.com/pub/$MODULE
-      SOURCE_VFY=sha256:e3e2c2e3abf37898138db5b6c1d1dc35c9160c5978be7947d2c741705251d445
-        WEB_SITE=http://www.gnu.org/software/automake
-         ENTERED=20010922
-         UPDATED=20260912
-           SHORT="Generate GNU coding standards compliant Makefiles"
+       MODULE=automake
+      VERSION=1.20
+       SOURCE=$MODULE-$VERSION.tar.xz
+SOURCE_URL[0]=$GNU_URL/$MODULE
+SOURCE_URL[1]=ftp://ftp.gnu.org/pub/gnu/$MODULE
+SOURCE_URL[2]=ftp://sources.redhat.com/pub/$MODULE
+   SOURCE_VFY=sha256:f6f34dad4cbe395715762b0710f7c511e39bd5cf777e6b95818ccbecf7714248
+     WEB_SITE=http://www.gnu.org/software/automake
+      ENTERED=20010922
+      UPDATED=20261212
+        SHORT="Generate GNU coding standards compliant Makefiles"
 
 cat << EOF
 automake - Generates Makefile.in files

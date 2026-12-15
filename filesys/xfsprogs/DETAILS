@@ -5,7 +5,7 @@ SOURCE_URL=https://www.kernel.org/pub/linux/utils/fs/xfs/xfsprogs/
 SOURCE_VFY=sha256:310c11e9e1d336064921cc123de5c84a331d5abe3c3b82aeadb89a191d34b449
   WEB_SITE=https://xfs.wiki.kernel.org
    ENTERED=20020110
-   UPDATED=20261210
+   UPDATED=20261215
      SHORT="Required utilities for the XFS file system"
 PSAFE=no
 

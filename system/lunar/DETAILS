@@ -1,30 +1,34 @@
           MODULE=lunar
-         VERSION=63
+         VERSION=66
           SOURCE=$MODULE-$VERSION.tar.gz
 SOURCE_DIRECTORY=$BUILD_DIRECTORY/$MODULE-$VERSION
  SOURCE_URL_FULL=https://github.com/lunar-linux/lunar/archive/refs/tags/v$VERSION.tar.gz
-      SOURCE_VFY=sha256:58202456dc23a633588ce13bfc532603f78324235fac9ed7b779b1ef1e7565c9
-        WEB_SITE=http://lunar-linux.org/
+      SOURCE_VFY=sha256:19ac90180749b32d911bd97a9fc7d1cb0a11747baafd680848fccf0798ade659
+        WEB_SITE=https://lunar-linux.org/
          ENTERED=20020218
-         UPDATED=20261207
-           SHORT="lunar contains the package management tools for Lunar-Linux."
+         UPDATED=20261213
+           SHORT="Source-based package manager for Lunar Linux"
 USE_WRAPPERS=off
 
 cat << EOF
-lunar - Tools package management by source.
+Lunar is the package management system of Lunar Linux. It builds
+software from source using module definitions from the moonbase
+repository, resolving dependencies, downloading and verifying
+sources, compiling with the configured optimizations and tracking
+every file installed so modules can be cleanly removed, updated
+or restored from a cached build.
 
-lunar includes the following files: /etc/lunar/config /etc/lunar/dialogrc
-/etc/lunar/local /etc/lunar/mirrors configuration files.
-/usr/share/doc/lunar/COPYING-2.0 /usr/share/doc/lunar/CVS
-/usr/share/doc/lunar/ChangeLog /usr/share/doc/lunar/Changelog
-/usr/share/doc/lunar/README /usr/share/doc/lunar/contributions
-/usr/share/doc/lunar/gpl.html documentation, please read /usr/sbin/lunar menu
-driven interface /usr/sbin/lget downloads modules sources /usr/sbin/lin installs
-modules /usr/sbin/lrm removes modules /usr/sbin/lvu provides information about
-the box /var/lib/lunar/excluded list of files that are ignored
-/var/lib/lunar/protected list of files that will not be deleted
-/var/lib/lunar/subroutines common subroutines
+The package provides the following tools:
 
-and man pages.
+  lunar  - menu-driven interface for installing, removing,
+           updating, rebuilding and fixing modules
+  lin    - install modules along with their dependencies
+  lrm    - remove installed modules
+  lvu    - query moonbase and installed module information
+  lget   - download the source files of modules
+  lvis   - lin front-end showing build output in a separate xterm
+  lsh    - shell with the lunar environment loaded
 
+Lunar is written in Bash and its build, download, verify and check
+stages can be extended through plugins.
 EOF
