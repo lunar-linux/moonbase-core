@@ -70,7 +70,7 @@ find $SOURCE_DIRECTORY/__shadowdest/usr/share/man \
 chmod 4711 $SOURCE_DIRECTORY/__shadowdest/usr/bin/{chage,gpasswd,sg,passwd} &&
 
 prepare_install &&
-cp -a --remove-destination $SOURCE_DIRECTORY/__shadowdest/* / &&
+install_destdir $SOURCE_DIRECTORY/__shadowdest &&
 
 # We only need these files without PAM
 if ! module_installed Linux-PAM; then
