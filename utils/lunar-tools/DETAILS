@@ -1,11 +1,11 @@
     MODULE=lunar-tools
-   VERSION=2026.12
+   VERSION=2026.13
     SOURCE=$MODULE-$VERSION-i686.tar.xz
 SOURCE_URL=https://github.com/lunar-linux/lunar-tools/releases/download/$VERSION
-SOURCE_VFY=sha256:5b321dfaaf7e75e72bf8bb0e5ffb4eb5e34eb444fc6ddd6df482861b3c101a15
+SOURCE_VFY=sha256:43c1c1697ff462a80281d755ba1a2f583fa8ea96ba6bcd8dca2d5889e529b173
   WEB_SITE=http://lunar-linux.org/
    ENTERED=20041029
-   UPDATED=20261130
+   UPDATED=20261216
      SHORT="A collection of lunar tools"
 
 cat << EOF
