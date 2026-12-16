@@ -15,8 +15,11 @@ account     required                    pam_unix.so
 account     optional                    pam_permit.so
 account     required                    pam_time.so
 
-# Password quality checking is enabled when libpwquality is installed
--password   requisite                   pam_pwquality.so     try_first_pass local_users_only retry=3
+# Password quality checking is enabled when libpwquality is installed. The
+# leading "-" only silences the log; module_unknown=ignore is what skips the
+# line when pam_pwquality.so is missing (plain requisite would fail every
+# password change).
+-password   [success=ok new_authtok_reqd=ok ignore=ignore module_unknown=ignore default=die] pam_pwquality.so try_first_pass local_users_only retry=3
 password    required                    pam_unix.so          try_first_pass yescrypt nullok shadow
 password    optional                    pam_permit.so
 
