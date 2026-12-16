@@ -33,6 +33,30 @@ done &&
 prepare_install &&
 ninja -C $MODULE-$VERSION/ install &&
 
+# ISO and cloud-image installs built before lunar-iso registered stage1's
+# dependency caches have these pam.d files untracked (unpacked from
+# aaa_base), so upgrades never replaced them. A tracked, unedited copy is
+# already gone at this point (lrm --upgrade), so one that is still here and
+# matches a version moonbase shipped is untracked: install ours over it while
+# installwatch runs, which also makes it tracked. Edited files never match
+# and are kept.
+PAMD_RC=0 &&
+while read -r PAMD_FILE PAMD_SUM; do
+  if [ "$(sha256sum 2>/dev/null < /etc/pam.d/$PAMD_FILE | cut -d' ' -f1)" = "$PAMD_SUM" ]; then
+    message "${MESSAGE_COLOR}Replacing untracked stock /etc/pam.d/$PAMD_FILE${DEFAULT_COLOR}"
+    install -m644 $SCRIPT_DIRECTORY/pam.d/$PAMD_FILE /etc/pam.d/$PAMD_FILE || PAMD_RC=1
+  fi
+done << EOF &&
+system-auth 7f6ccae0b0ec341b1331806d8cb86be48ae55a8045ef81614631d69b6135f67c
+system-auth ce264951de6d08525fd78690ac8ee158e8233d3e96de083d8ce8b6ae980c388c
+system-auth b3a57c593f2669361bb02b124bdd0d30ae708b76f89b6c930a70313a0ee59e2f
+system-auth d626cd19c16241b45d116e46c46b586b1842de901a93f9fb823163b34a99c54c
+system-auth b5577a026e9d9fb654d894f738d21f4f73c74691914a3538bf19f69385f76711
+system-auth 7d40131ac4b09f48aeee7d3cadaf82ce34ebe2bb9cad9dfe35f54449371e9724
+other 85fe73d7989ea2d041fccdbfffad7e63711d10e6ce1394f583bda432c4115ff8
+EOF
+[ $PAMD_RC -eq 0 ] &&
+
 for i in auth acct passwd session; do
   ln -sf pam_unix.so /lib/security/pam_unix_${i}.so
 done &&
