@@ -38,7 +38,7 @@ rm $dstdir/usr/share/man/man1/{dlltool,windres,windmc}* &&
 # No shared linking to these files outside binutils
 rm $dstdir/usr/lib/lib{bfd,opcodes}.so &&
 echo "INPUT ( /usr/lib/libbfd.a -liberty -lz -ldl )" > $dstdir/usr/lib/libbfd.so &&
-echo "INPUT ( /usr/lib/libopcodes.a -lbfd )" > $dstdir/usr/lib/libopcodes.so
+echo "INPUT ( /usr/lib/libopcodes.a -lbfd )" > $dstdir/usr/lib/libopcodes.so &&
 
 # This part fails on i686, so check the arch. On merged /usr lib64 can be
 # a symlink to lib, leaving nothing to move.
@@ -51,4 +51,4 @@ fi &&
 
 prepare_install &&
 
-cp -rf --remove-destination $dstdir/* /
+install_destdir $dstdir
