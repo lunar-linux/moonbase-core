@@ -69,8 +69,8 @@ make info &&
 
 _GLIBC_ROOT="$SOURCE_DIRECTORY/__glibcdest" &&
 
-# The staging tree must mirror the live layout: a real lib/ here would
-# replace the /lib symlink when copied with --remove-destination.
+# The staging tree mirrors the live layout: on merged /usr, lib and lib64
+# are symlinks into usr here as they are on /.
 if [ "$MERGED_USR" -eq 1 ]; then
   mkdir -p $_GLIBC_ROOT/usr/{lib,bin,sbin} &&
   ln -s usr/lib $_GLIBC_ROOT/lib &&
@@ -133,7 +133,7 @@ fi &&
 
 prepare_install &&
 
-cp -rf --remove-destination $_GLIBC_ROOT/* / &&
+install_destdir $_GLIBC_ROOT &&
 
 # Rebuild the ld cache
 rm -f /etc/ld.so.cache 2>/dev/null &&
