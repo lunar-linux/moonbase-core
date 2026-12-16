@@ -79,4 +79,4 @@ prepare_install &&
 # behind untracked; the install below recreates the directory as shipped
 rm -rf /usr/lib/gcc/$BUILD/$VERSION/include-fixed &&
 
-cp -arfv --remove-destination $DESTDIR/* /
+install_destdir $DESTDIR
