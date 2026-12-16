@@ -1,17 +1,30 @@
 #%PAM-1.0
-auth        required      pam_env.so
-auth        sufficient    pam_unix.so try_first_pass nullok
-auth        required      pam_deny.so
 
-account     required      pam_unix.so
+auth        required                    pam_faillock.so      preauth
+# Optionally use requisite above if you do not want to prompt for the password
+# on locked accounts.
+auth        [success=1 default=bad]     pam_unix.so          try_first_pass nullok
+auth        [default=die]               pam_faillock.so      authfail
+auth        optional                    pam_permit.so
+auth        required                    pam_env.so
+auth        required                    pam_faillock.so      authsucc
+# Lockout policy (deny, fail_interval, unlock_time) is set in
+# /etc/security/faillock.conf. Unlock a user with: faillock --user <name> --reset
 
-# TODO: add pam_pwquality
-password    required      pam_unix.so yescrypt nullok shadow
-password    optional      pam_permit.so
-#password    required      pam_deny.so
+account     required                    pam_unix.so
+account     optional                    pam_permit.so
+account     required                    pam_time.so
 
-session     optional      pam_keyinit.so revoke
-session     required      pam_limits.so
--session    optional      pam_systemd.so
-session     [success=1 default=ignore] pam_succeed_if.so service in crond quiet use_uid
-session     required      pam_unix.so
+# Password quality checking is enabled when libpwquality is installed. The
+# leading "-" only silences the log; module_unknown=ignore is what skips the
+# line when pam_pwquality.so is missing (plain requisite would fail every
+# password change).
+-password   [success=ok new_authtok_reqd=ok ignore=ignore module_unknown=ignore default=die] pam_pwquality.so try_first_pass local_users_only retry=3
+password    required                    pam_unix.so          try_first_pass yescrypt nullok shadow
+password    optional                    pam_permit.so
+
+session     optional                    pam_keyinit.so       revoke
+session     required                    pam_limits.so
+-session    optional                    pam_systemd.so
+session     [success=1 default=ignore]  pam_succeed_if.so    service in crond quiet use_uid
+session     required                    pam_unix.so

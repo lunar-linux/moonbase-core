@@ -1,9 +1,9 @@
 depends pkgconf
-depends automake
-depends cracklib
-depends libtool
+depends meson
+depends ninja
 depends bison
 depends flex
 depends libxcrypt
+depends %OSSL
 
-optional_depends  "gettext"  ""  ""  "for i18n internationalization support"
+optional_depends  "gettext"  "-Di18n=enabled"  "-Di18n=disabled"  "for i18n internationalization support"
