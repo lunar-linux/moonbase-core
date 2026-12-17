@@ -9,7 +9,9 @@ OPTS+=" --enable-threaded-resolver \
         --disable-manual \
         --disable-static \
         --without-libpsl \
-        --with-zlib"
+        --with-zlib \
+        --with-ca-bundle=/etc/ssl/certs/ca-certificates.crt \
+        --with-ca-path=/etc/ssl/certs"
 
 default_build &&
 

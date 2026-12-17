@@ -5,7 +5,7 @@
       SOURCE_VFY=sha256:8dadd7d2536a314f982ad05a651b713f426bf7d02cc2c76cffb9796f2218e6c5
         WEB_SITE=https://curl.se/
          ENTERED=20010922
-         UPDATED=20261020
+         UPDATED=20261217
            SHORT="Tool for transferring files using URL syntax"
 
 cat << EOF
