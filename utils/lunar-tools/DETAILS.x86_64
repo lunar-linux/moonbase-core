@@ -1,11 +1,11 @@
           MODULE=lunar-tools
-         VERSION=2026.13
+         VERSION=2026.14
           SOURCE=$MODULE-$VERSION-amd64.tar.xz
       SOURCE_URL=https://github.com/lunar-linux/lunar-tools/releases/download/$VERSION
-      SOURCE_VFY=sha256:86f28b0046fb73720217900e3e7c50b2ae50cf93b935171c9138bf007add266b
+      SOURCE_VFY=sha256:50a83f922db59337257b42319a6d9959c09799c56c2737844c2a54dafa848f8f
         WEB_SITE=http://lunar-linux.org/
          ENTERED=20041029
-         UPDATED=20261216
+         UPDATED=20261218
            SHORT="A collection of lunar tools"
 cat << EOF
 Lunar-tools is a package with non-vital tools that help you perform
@@ -21,6 +21,7 @@ ltime          set your timezone
 installkernel  installs kernels using the kernel 'make install'
 llint          module linting tool
 EOF
+
 
 
 
