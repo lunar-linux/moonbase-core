@@ -49,7 +49,7 @@ fi &&
 
 ( 
 
-  cd $DESTDIR/usr/libexec/gcc/`arch`-pc-linux-gnu/$VERSION &&
+  cd $DESTDIR/usr/libexec/gcc/$BUILD/$VERSION &&
 
   for file in *
   do

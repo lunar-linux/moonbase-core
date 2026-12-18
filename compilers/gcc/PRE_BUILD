@@ -3,5 +3,11 @@ default_pre_build &&
 # installwatch fails to track files installed using tar
 sedit 's;^\(build_install_headers_dir=\).*;\1install-headers-cp;' gcc/config.build &&
 
+# aarch64: the 64-bit libraries go in lib, not lib64, as on LFS. Lunar has
+# one library directory there and no lib64 link to it
+if [ "$(arch)" == "aarch64" ]; then
+  sedit '/mabi.lp64=/s/lib64/lib/' gcc/config/aarch64/t-aarch64-linux
+fi &&
+
 # store old version for POST_INSTALL
 set_module_config OLD_GCC_VERSION "$(installed_version $MODULE)"
