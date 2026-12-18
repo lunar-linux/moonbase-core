@@ -8,7 +8,11 @@ compiler_gcc_optimize_defaults()
   BOPT=Faster
   SPD=( Noplt Exceptions )
   CC_OPTS=( Pipe Fortify ClashProtection )
-  CPU=$(arch | sed 's;_;-;')
+  # gcc has no -march=aarch64: its baseline is armv8-a
+  case "$(arch)" in
+    aarch64) CPU=armv8-a ;;
+    *)       CPU=$(arch | sed 's;_;-;') ;;
+  esac
 }
 
 plugin_compiler_gcc_optimize()
@@ -472,6 +476,31 @@ EOF
                 )
               fi
             ;;
+            aarch64)
+              OPTIONS=(
+                "None" "" $( [ ! "$VAL" ] && echo "on" || echo "off" ) "All processor types"
+                "native" "autodetect" $( [ "$VAL" == "native" ] && echo "on" || echo "off" ) "autodetect CPU at compile time - recommended"
+              )
+              if [ "$SAFE_OPTIMIZATIONS" == "off" ]; then
+                # -march takes architecture levels, -mtune takes CPU names
+                if [ "$CHOICE" == "cpu" ]; then
+                  OPTIONS+=(
+                    "armv8-a" "Armv8-A" $( [ "$VAL" == "armv8-a" ] && echo "on" || echo "off" ) "All 64-bit Arm processors"
+                    "armv8.2-a" "Armv8.2-A" $( [ "$VAL" == "armv8.2-a" ] && echo "on" || echo "off" ) "Cortex-A55/A76, Neoverse N1, Graviton2, Ampere Altra"
+                    "armv9-a" "Armv9-A" $( [ "$VAL" == "armv9-a" ] && echo "on" || echo "off" ) "Cortex-A510/A710, Neoverse N2/V2, Graviton4"
+                  )
+                else
+                  OPTIONS+=(
+                    "generic" "generic" $( [ "$VAL" == "generic" ] && echo "on" || echo "off" ) "Generic Armv8-A tuning"
+                    "cortex-a72" "Cortex-A72" $( [ "$VAL" == "cortex-a72" ] && echo "on" || echo "off" ) "Cortex-A72 (Raspberry Pi 4)"
+                    "cortex-a76" "Cortex-A76" $( [ "$VAL" == "cortex-a76" ] && echo "on" || echo "off" ) "Cortex-A76 (Raspberry Pi 5)"
+                    "neoverse-n1" "Neoverse N1" $( [ "$VAL" == "neoverse-n1" ] && echo "on" || echo "off" ) "Neoverse N1 (Graviton2, Ampere Altra)"
+                    "neoverse-v1" "Neoverse V1" $( [ "$VAL" == "neoverse-v1" ] && echo "on" || echo "off" ) "Neoverse V1 (Graviton3)"
+                    "neoverse-n2" "Neoverse N2" $( [ "$VAL" == "neoverse-n2" ] && echo "on" || echo "off" ) "Neoverse N2"
+                  )
+                fi
+              fi
+            ;;
           esac
           menu radiolist "CPU, according to the kernel you have a$(cat /proc/cpuinfo | grep 'model name' | cut -d: -f2 | head -n 1). If you are unsure, use autodetect - anything other is not safe." &&
           case $CHOICE in
@@ -498,16 +527,23 @@ EOF
           if [ "$SAFE_OPTIMIZATIONS" == "off" ]; then
           OPTIONS+=(
             "Speedy" "-funroll-loops" $( echo ${SPD[@]} | grep -q "Speedy" && echo "on" || echo "off" ) "Optimize to increase performance of generated code"
-            "Regparm" "-mregparm=3" $( echo ${SPD[@]} | grep -q "Regparm" && echo "on" || echo "off" ) "Pass up to 3 function arguments in registers instead of stack"
             "Risky" "-ffast-math" $( echo ${SPD[@]} | grep -q "Risky" && echo "on" || echo "off" ) "Optimize to increase performance ... by violating ANSI and IEEE FP rules"
             "Profiling" "-fprofile-arcs" $( echo ${SPD[@]} | grep -q "Profiling" && echo "on" || echo "off" ) "Generate profiles (For later use with Branching)"
             "Branching" "-fbranching-probabilities" $( echo ${SPD[@]} | grep -q "Branching" && echo "on" || echo "off" ) "Predict branching (For using profiled sources)"
             "Cprop" "-fno-cprop-registers" $( echo ${SPD[@]} | grep -q "Cprop" && echo "on" || echo "off" ) "Reduce scheduling dependencies and remove copies"
             "Float" "-ffloat-store" $( echo ${SPD[@]} | grep -q "Float" && echo "on" || echo "off" ) "Enable float store"
             "Address" "-fforce-addr" $( echo ${SPD[@]} | grep -q "Address" && echo "on" || echo "off" ) "Force memory address"
-            "Doubles" "-malign-double" $( echo ${SPD[@]} | grep -q "Doubles" && echo "on" || echo "off" ) "Align double, long double, and long long on two word boundaries"
             "Tracer" "-ftracer" $( echo ${SPD[@]} | grep -q "Tracer" && echo "on" || echo "off" ) "Perform tail duplication to enlarge superblock size."
             )
+            # x86 only
+            case $PLATFORM in
+              x86|x86_64)
+                OPTIONS+=(
+                  "Regparm" "-mregparm=3" $( echo ${SPD[@]} | grep -q "Regparm" && echo "on" || echo "off" ) "Pass up to 3 function arguments in registers instead of stack"
+                  "Doubles" "-malign-double" $( echo ${SPD[@]} | grep -q "Doubles" && echo "on" || echo "off" ) "Align double, long double, and long long on two word boundaries"
+                  )
+              ;;
+            esac
           fi
           menu checklist "Select additional flags to optimize specific areas of the created code. Note that some of these flags are turned on automatically with -O2 or -O3. See 'man gcc' for more information." &&
           SPD=($RESULT)
