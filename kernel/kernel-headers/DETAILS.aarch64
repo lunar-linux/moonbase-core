@@ -1,0 +1,14 @@
+            MODULE=kernel-headers
+           VERSION=7.3.8
+            SOURCE=kernel-headers-$VERSION-aarch64.tar.bz2
+  SOURCE_DIRECTORY=${BUILD_DIRECTORY}/kernel-headers-$VERSION-aarch64
+        SOURCE_URL=$MIRROR_URL
+        SOURCE_VFY=sha256:1dbbbc4eb26685be0b6230b37082768fe1c05f8460634d58f8236393213c336e
+          WEB_SITE=https://lunar-linux.org/
+           ENTERED=20040226
+           UPDATED=20261218
+             SHORT="Sanitized kernel headers for userspace"
+
+cat << EOF
+Sanitized kernel headers for userspace, arm64 version.
+EOF
