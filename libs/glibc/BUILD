@@ -36,6 +36,13 @@ if [ "$(arch)" == "x86_64" ]; then
   OPTS+=" --enable-cet"
 fi &&
 
+# aarch64: glibc's default for a /usr prefix is lib64 for the libraries and
+# libdir alike. Lunar has one library directory there (x86_64 gets lib64
+# links to it below), so keep both in /usr/lib
+if [ "$(arch)" == "aarch64" ]; then
+  OPTS+=" libc_cv_slibdir=/usr/lib"
+fi &&
+
 ../configure --prefix=/usr             \
              --infodir=/usr/share/info \
              --mandir=/usr/share/man   \
@@ -75,23 +82,35 @@ if [ "$MERGED_USR" -eq 1 ]; then
   mkdir -p $_GLIBC_ROOT/usr/{lib,bin,sbin} &&
   ln -s usr/lib $_GLIBC_ROOT/lib &&
 
-  if [ "$(arch)" == "x86_64" ]; then
-    ln -s usr/lib $_GLIBC_ROOT/lib64 &&
-    ln -s lib     $_GLIBC_ROOT/usr/lib64
-  else
-    ln -s usr/lib $_GLIBC_ROOT/lib32 &&
-    ln -s lib     $_GLIBC_ROOT/usr/lib32
-  fi
+  case "$(arch)" in
+    x86_64)
+      ln -s usr/lib $_GLIBC_ROOT/lib64 &&
+      ln -s lib     $_GLIBC_ROOT/usr/lib64
+      ;;
+    aarch64)
+      : # /usr/lib only
+      ;;
+    *)
+      ln -s usr/lib $_GLIBC_ROOT/lib32 &&
+      ln -s lib     $_GLIBC_ROOT/usr/lib32
+      ;;
+  esac
 else
   mkdir -p $_GLIBC_ROOT/{lib,usr/lib} &&
 
-  if [ "$(arch)" == "x86_64" ]; then
-    ln -s lib $_GLIBC_ROOT/lib64 &&
-    ln -s lib $_GLIBC_ROOT/usr/lib64
-  else
-    ln -s lib $_GLIBC_ROOT/lib32 &&
-    ln -s lib $_GLIBC_ROOT/usr/lib32
-  fi
+  case "$(arch)" in
+    x86_64)
+      ln -s lib $_GLIBC_ROOT/lib64 &&
+      ln -s lib $_GLIBC_ROOT/usr/lib64
+      ;;
+    aarch64)
+      : # /lib and /usr/lib only
+      ;;
+    *)
+      ln -s lib $_GLIBC_ROOT/lib32 &&
+      ln -s lib $_GLIBC_ROOT/usr/lib32
+      ;;
+  esac
 fi &&
 
 make install_root="$_GLIBC_ROOT" install &&
