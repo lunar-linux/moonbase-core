@@ -3,7 +3,9 @@
 # usr-merged systems. No static libraries: nothing links libpwquality
 # statically, and a static PAM module is useless. No libtool archives
 # either: PAM never reads one, and libpwquality needs none to link.
+# No Python bindings: this is a core module and must not pull in python.
 OPTS+=" --with-securedir=/lib/security
+       --disable-python-bindings
        --disable-static" &&
 
 default_build &&
