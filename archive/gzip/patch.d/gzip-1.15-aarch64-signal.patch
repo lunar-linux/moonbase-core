@@ -1,0 +1,13 @@
+--- gzip-1.15.orig/gzip.c
++++ gzip-1.15/gzip.c
+@@ -58,6 +58,10 @@
+ 
+ #include "tailor.h"
+ 
++/* Before gzip.h: its head macro breaks the aarch64 sigcontext structs
++   that <signal.h> pulls in.  */
++#include <signal.h>
++
+ #include "gzip.h"
+ #include "lzw.h"
+ #include "revision.h"
