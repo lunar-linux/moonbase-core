@@ -5,7 +5,7 @@
       SOURCE_VFY=sha256:6fcf18b75d305d99d04d2e42982ed5b787a081af2842220ed63287a2d6a10988
         WEB_SITE=https://github.com/libpwquality/libpwquality
          ENTERED=20151123
-         UPDATED=20261216
+         UPDATED=20261218
            SHORT="provide common functions for password quality checking"
 
 cat << EOF
