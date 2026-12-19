@@ -1,0 +1,17 @@
+--- iptables-1.8.13.orig/include/linux/types.h
++++ iptables-1.8.13/include/linux/types.h
+@@ -7,7 +7,14 @@
+ 
+ #include <linux/posix_types.h>
+ 
++/* As in the kernel's own linux/types.h: the arm64 asm/sigcontext.h of newer
++ * kernel headers (7.3 here), which <signal.h> pulls in, uses __u128. */
++#ifdef __SIZEOF_INT128__
++typedef __signed__ __int128 __s128 __attribute__((aligned(16)));
++typedef unsigned __int128 __u128 __attribute__((aligned(16)));
++#endif
+ 
++
+ /*
+  * Below are truly Linux-specific types that should never collide with
+  * any application/library that wants linux/types.h.
