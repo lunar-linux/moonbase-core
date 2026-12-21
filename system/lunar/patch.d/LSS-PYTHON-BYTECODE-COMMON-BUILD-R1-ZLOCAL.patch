@@ -1,0 +1,12 @@
+diff --git a/libs/build.lunar b/libs/build.lunar
+index c21089a..a1f7112 100644
+--- a/libs/build.lunar
++++ b/libs/build.lunar
+@@ -572,6 +572,7 @@ run_build()  {
+   (
+     # fix errors, don't avoid them. This makes all errors fatal
+     shopt -s execfail
++    export PYTHONDONTWRITEBYTECODE=1
+     # On signal, remove the trap then send the signal to the entire process
+     # group (kill 0) so make/ninja children are cleaned up. Because the trap
+     # is removed first, the re-sent signal kills this subshell with proper

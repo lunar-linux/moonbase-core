@@ -1,0 +1,40 @@
+--- a/man/lunar.8
++++ b/man/lunar.8
+@@ -30,16 +30,29 @@
+ .TP
+ .I prune
+ .IP
+-Removes all old source code and old backups. Since the number of sources on the system grows steadily on a running system, you will need to clean some of the kept copies of sources and compile caches. The source code from previous versions are kept so that the packages can be rolled back to older versions. This does not delete sources that are up to date,
+-but not installed.
++Removes stale source archives, binary package caches, and installation,
++compilation and checksum logs.
++Source archives are retained according to the current moonbase recipes for
++installed and held modules, except moonbase itself. The README and cpan
++entries in the source cache are also retained.
++Binary packages are retained for installed and held module versions with
++the current build identifier, except moonbase itself. Logs are retained
++according to the module status database.
++Sources and binary packages for older versions or uninstalled modules may
++be removed, limiting rollback. Other build caches are not managed by this
++command.
+ .PP
+ .I renew
+ .IP
+-Update all packages without fetching a fresh moonbase first. Does not run prune or autofix.
++Updates installed modules without fetching a fresh moonbase first.
++Runs fix and prune after the update attempt if AUTOFIX and AUTOPRUNE,
++respectively, are set to on (the default). These steps are skipped if
++there is nothing to update or the update is skipped.
+ .PP
+ .I update
+ .IP
+-Fetches a new moonbase, updates all packages and runs (optionally) a prune and autofix.
++Updates moonbase and, if necessary, the Lunar tools, then runs
++.IR renew .
+ .PP
+ .I rebuild
+ .IP
+@@ -54,2 +67 @@
+-Check and fix all modules and internal state of lunar. Four methods are available.  The methods can be toggled using lunar\->Option\->Integrity Checking.  A fix is automatically issued afer a
+-.B lunar update.
++Check and fix all modules and internal state of lunar. Four methods are available.  The methods can be toggled using lunar\->Option\->Integrity Checking.  Automatic fixing after an update attempt is controlled by AUTOFIX.

@@ -1,0 +1,19 @@
+--- a/prog/lvu
++++ b/prog/lvu
+@@ -199,7 +199,15 @@
+   find $TRACKED | files | grep -v -f "$EXCLUDED" | grep -v -f "$PROTECTED" | sort | uniq >$TMP_FOUND
+   message "Discovering installed files..." 1>&2
+   (
+-    cat $INSTALL_LOGS/*
++    # Keep logged paths and add their physical spelling for lib64 aliases.
++    local dir
++    local -a aliases=()
++    for dir in /lib /usr/lib; do
++      if [[ -L ${dir}64 && ! -L $dir && -d $dir && ${dir}64 -ef $dir ]]; then
++        aliases+=(-e "s|^${dir}64/|${dir}/|p")
++      fi
++    done
++    sed -n -e p "${aliases[@]}" "$INSTALL_LOGS"/*
+     ls $INSTALL_CACHE/*
+     ls $SOURCE_CACHE/*
+   ) | files | sort | uniq >$TMP_KNOWN

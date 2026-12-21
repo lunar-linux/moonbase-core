@@ -1,0 +1,12 @@
+diff --git a/libs/build.lunar b/libs/build.lunar
+index b2143e8..c21089a 100644
+--- a/libs/build.lunar
++++ b/libs/build.lunar
+@@ -362,6 +362,7 @@ default_cmake_build() {
+ default_meson_build() {
+   debug_msg "default_meson_build ($@)"
+   verbose_msg "running \"default_meson_build\""
++  local -x PYTHONDONTWRITEBYTECODE=1
+   default_meson_config &&
+   ninja -C $MODULE-$VERSION/ &&
+   prepare_install &&
