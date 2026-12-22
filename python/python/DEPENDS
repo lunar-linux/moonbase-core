@@ -8,4 +8,8 @@ depends zlib
 optional_depends db     "" "" "for db support"
 optional_depends gdbm   "" "" "for gdbm support,${PROBLEM_COLOR} say yes if installing avahi${DEFAULT_COLOR}"
 optional_depends sqlite "" "" "for sqlite support"
-optional_depends mpdecimal "--with-system-mpdec" "" "use system mpdecimal instead of mpdecimal bundled with python"
+
+optional_depends mpdecimal \
+                 "--with-system-libmpdec" \
+                 "" \
+                 "use system mpdecimal instead of mpdecimal bundled with python"
