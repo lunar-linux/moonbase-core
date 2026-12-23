@@ -1,12 +1,12 @@
           MODULE=procps
-         VERSION=4.0.6
+         VERSION=4.0.7
           SOURCE=$MODULE-v$VERSION.tar.bz2
       SOURCE_URL=https://gitlab.com/procps-ng/procps/-/archive/v$VERSION
-      SOURCE_VFY=sha256:144410bd111330b191d4384ba6e8b4861390c644b7188e9487f779116b35a33c
+      SOURCE_VFY=sha256:707d4d43c78b1ff9d0286a4839465e78fa1a82896ec97d3508765b31a808b4b2
 SOURCE_DIRECTORY=$BUILD_DIRECTORY/$MODULE-v$VERSION
         WEB_SITE=https://gitlab.com/procps-ng/procps/
          ENTERED=20010922
-         UPDATED=20260130
+         UPDATED=20260813
            SHORT="Utilities for monitoring your system and its processes"
 
 cat << EOF
