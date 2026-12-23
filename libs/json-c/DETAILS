@@ -1,13 +1,13 @@
           MODULE=json-c
-         VERSION=0.18
-         VSUFFIX=20240915
+         VERSION=0.19
+         VSUFFIX=20260627
           SOURCE=$MODULE-$VERSION-$VSUFFIX.tar.gz
       SOURCE_URL=https://github.com/json-c/json-c/archive
-      SOURCE_VFY=sha256:3112c1f25d39eca661fe3fc663431e130cc6e2f900c081738317fba49d29e298
+      SOURCE_VFY=sha256:f17a6d7d265cf840dfd8f0f46a606d98c6b5b26dc7cfe27275d1546a213086c8
 SOURCE_DIRECTORY=$BUILD_DIRECTORY/$MODULE-$MODULE-$VERSION-$VSUFFIX
         WEB_SITE=https://github.com/json-c/json-c
          ENTERED=20111005
-         UPDATED=20241012
+         UPDATED=20260628
            SHORT="A JSON implementation in C"
 
 cat << EOF
