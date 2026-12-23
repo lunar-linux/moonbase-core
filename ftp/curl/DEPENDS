@@ -1,5 +1,4 @@
 depends zlib
-depends ca-certificates
 
 optional_depends c-ares "--enable-ares" \
                  "--disable-ares" \
