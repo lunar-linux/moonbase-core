@@ -1,11 +1,11 @@
     MODULE=userspace-rcu
-   VERSION=0.15.6
+   VERSION=0.15.7
     SOURCE=$MODULE-$VERSION.tar.bz2
 SOURCE_URL=https://lttng.org/files/urcu/
-SOURCE_VFY=sha256:850b192096eb11ebf2c70e8f97bc7da7479ee41da1bebeb44e3986908bac414f
+SOURCE_VFY=sha256:2556b83adc0f9b3ac8024e613e17d014d04c4c49110604ce55fcb14eae32edd3
   WEB_SITE=https://lttng.org/urcu/
    ENTERED=20150626
-   UPDATED=20260609
+   UPDATED=20260923
      SHORT="Userspace RCU (read-copy-update) library"
 
 cat << EOF
