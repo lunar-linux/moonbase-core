@@ -15,15 +15,16 @@ make SHLIB_LIBS=-lncurses &&
 prepare_install &&
 make install &&
 
-# shlib-install renames the previous libraries to *.old. Left in place,
-# ldconfig can point the soname link at the old copy.
-rm -f /lib/lib{readline,history}.so.*.old /usr/lib/lib{readline,history}.so.*.old &&
+# readline's shlib-install renames the previous library to .old before
+# installing the new one.  If the .old files are left on disk, ldconfig
+# (which runs in default_post_build) treats them as valid libraries with
+# the same SONAME and re-points the soname symlink to the .old copy.
+# Remove them so ldconfig only sees the freshly installed version.
+rm -f /lib/libreadline.so.*.old /lib/libhistory.so.*.old \
+      /usr/lib/libreadline.so.*.old /usr/lib/libhistory.so.*.old &&
 
-# On merged /usr, /lib/pkgconfig already is /usr/lib/pkgconfig
-if [ ! /lib/pkgconfig -ef /usr/lib/pkgconfig ]; then
-  mv /lib/pkgconfig/readline.pc /usr/lib/pkgconfig/ &&
-  mv /lib/pkgconfig/history.pc /usr/lib/pkgconfig/
-fi &&
+mv /lib/pkgconfig/readline.pc /usr/lib/pkgconfig/ &&
+mv /lib/pkgconfig/history.pc /usr/lib/pkgconfig/ &&
 
 if [ ! -e /etc/inputrc ]; then
   install $SCRIPT_DIRECTORY/inputrc /etc/
