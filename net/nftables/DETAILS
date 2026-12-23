@@ -1,11 +1,11 @@
           MODULE=nftables
-         VERSION=1.1.6
+         VERSION=1.1.7
           SOURCE=$MODULE-$VERSION.tar.xz
       SOURCE_URL=https://netfilter.org/projects/nftables/files/
-      SOURCE_VFY=sha256:372931bda8556b310636a2f9020adc710f9bab66f47efe0ce90bff800ac2530c
+      SOURCE_VFY=sha256:a6fbf060d8d4fff001517a2b94f356bb4366bfbf0ba366366f9d27cc38caa58f
         WEB_SITE=https://netfilter.org/projects/nftables/
          ENTERED=20241019
-         UPDATED=20251207
+         UPDATED=20261012
            SHORT="A NetFilter-based replacement for iptables"
 
 cat << EOF
