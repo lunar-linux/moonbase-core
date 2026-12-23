@@ -3,11 +3,11 @@
           SOURCE=$MODULE-$VERSION.tar.gz
       SOURCE_URL=https://github.com/pkgconf/pkgconf/archive/
       SOURCE_VFY=sha256:d2c8a0965d5b80dcc454cc999ad5edb8bfbc4d8e65cde7a6f19a5cb7ecaf3377
-SOURCE_DIRECTORY=$BUILD_DIRECTORY/$MODULE-$MODULE-$VERSION
+SOURCE_DIRECTORY=$BUILD_DIRECTORY/${MODULE}-${MODULE}-${VERSION}
         WEB_SITE=https://git.dereferenced.org/pkgconf/pkgconf/
-         ENTERED=20180619
-         UPDATED=20261116
         REPLACES=pkgconfig
+         ENTERED=20180619
+         UPDATED=20261023
            SHORT="Package compiler and linker metadata toolkit"
 
 cat << EOF
