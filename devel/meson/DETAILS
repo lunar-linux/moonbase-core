@@ -1,12 +1,12 @@
          MODULE=meson
-        VERSION=1.12.1
+        VERSION=1.13.1
          SOURCE=$MODULE-$VERSION.tar.gz
      SOURCE_URL=https://github.com/mesonbuild/meson/releases/download/${VERSION}/
-     SOURCE_VFY=sha256:ab0a6ca09f8ef70c564c8241fb5a23957886a0b53fb58412b5e07eaf07dba743
+     SOURCE_VFY=sha256:5d9174368bcbd90902a8283311ac28f8d8a4aca7e0a01a8da4d547917add3cf2
        WEB_SITE=http://mesonbuild.com/
            TYPE=python3
         ENTERED=20160429
-        UPDATED=20260923
+        UPDATED=20261223
           SHORT="The meson build system"
 
 cat << EOF
