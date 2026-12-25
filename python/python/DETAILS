@@ -1,12 +1,12 @@
           MODULE=python
-         VERSION=3.14.7
+         VERSION=3.14.11
           SOURCE=Python-$VERSION.tgz
       SOURCE_URL=https://www.python.org/ftp/python/$VERSION/
 SOURCE_DIRECTORY=$BUILD_DIRECTORY/Python-$VERSION
-      SOURCE_VFY=sha256:62859805f6fdf25e2bcbf3fa3217801e1996887ca33e6a2af80674bdfa2dbe07
+      SOURCE_VFY=sha256:f5ef0f2eee3292c1f4bc08318f5325fa1fbb050d1f1182ec44f261492281a1c4
         WEB_SITE=http://www.python.org
          ENTERED=20121013
-         UPDATED=20260807
+         UPDATED=20261222
         REPLACES=Python-3
            SHORT="Interpreted, interactive, object-oriented programming language"
 
