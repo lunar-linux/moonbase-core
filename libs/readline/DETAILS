@@ -1,5 +1,5 @@
           MODULE=readline
-         VERSION=8.3.0
+         VERSION=8.3.6
     BASE_VERSION=${VERSION%.*}
           SOURCE=$MODULE-$BASE_VERSION.tar.gz
 SOURCE_DIRECTORY=$BUILD_DIRECTORY/$MODULE-$BASE_VERSION
@@ -9,7 +9,7 @@ SOURCE_DIRECTORY=$BUILD_DIRECTORY/$MODULE-$BASE_VERSION
       SOURCE_VFY=sha256:fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc
         WEB_SITE=http://cnswww.cns.cwru.edu/php/chet/readline/rltop.html
          ENTERED=20010922
-         UPDATED=20251208
+         UPDATED=20260921
            SHORT="Lets users edit command lines as they are typed in"
 
 cat << EOF
