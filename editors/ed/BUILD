@@ -1,4 +1,3 @@
-
 ./configure --prefix=/usr \
             --bindir=/usr/bin \
             --mandir=/usr/share/man \
