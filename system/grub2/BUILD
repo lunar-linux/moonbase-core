@@ -1,12 +1,25 @@
 unset CPP CXX CC CFLAGS CXXFLAGS CPPFLAGS LDFLAGS MAKEFLAGS &&
 
-if [ "$(arch)" == "x86_64" ]; then
-  _EFI_ARCH="x86_64"
-  _EFI_EMU="--enable-efiemu"
-else
-  _EFI_ARCH="i386"
-  _EFI_EMU="--disable-efiemu"
-fi
+# _EFI_ARCH is the configure target, _EFI_DIR grub's name for it. There is
+# no BIOS on aarch64, so no grub for it either
+_BIOS=yes
+case "$(arch)" in
+  x86_64)
+    _EFI_ARCH="x86_64"
+    _EFI_DIR="x86_64-efi"
+    _EFI_EMU="--enable-efiemu"
+    ;;
+  aarch64)
+    _EFI_ARCH="aarch64"
+    _EFI_DIR="arm64-efi"
+    _BIOS=no
+    ;;
+  *)
+    _EFI_ARCH="i386"
+    _EFI_DIR="i386-efi"
+    _EFI_EMU="--disable-efiemu"
+    ;;
+esac
 
 OPTS+=" --prefix=/usr \
         --bindir=/usr/bin \
@@ -24,16 +37,18 @@ OPTS+=" --prefix=/usr \
         --disable-silent-rules \
         --disable-werror"
 
-GRUB_BIOS=$SOURCE_DIRECTORY/grub-bios &&
-mkdir -p $GRUB_BIOS &&
-cd $GRUB_BIOS  &&
-../configure --with-platform="pc" \
-             --target="i386" \
-             ${_EFI_EMU} \
-             $OPTS &&
-# KLUDGE - not sure who's actually supposed to make this file
-mkdir -p grub-core && touch grub-core/extra_deps.lst &&
-make &&
+if [ "$_BIOS" == "yes" ]; then
+  GRUB_BIOS=$SOURCE_DIRECTORY/grub-bios &&
+  mkdir -p $GRUB_BIOS &&
+  cd $GRUB_BIOS  &&
+  ../configure --with-platform="pc" \
+               --target="i386" \
+               ${_EFI_EMU} \
+               $OPTS &&
+  # KLUDGE - not sure who's actually supposed to make this file
+  mkdir -p grub-core && touch grub-core/extra_deps.lst &&
+  make
+fi &&
 
 GRUB_EFI=$SOURCE_DIRECTORY/grub-efi &&
 mkdir -p $GRUB_EFI &&
@@ -47,8 +62,10 @@ mkdir -p grub-core && touch grub-core/extra_deps.lst &&
 make &&
 
 prepare_install &&
-cd $GRUB_BIOS &&
-make bashcompletiondir=/usr/share/bash-completion/completions install &&
+if [ "$_BIOS" == "yes" ]; then
+  cd $GRUB_BIOS &&
+  make bashcompletiondir=/usr/share/bash-completion/completions install
+fi &&
 cd $GRUB_EFI &&
 make bashcompletiondir=/usr/share/bash-completion/completions install &&
 
@@ -61,4 +78,4 @@ if [[ ! -f "/etc/default/grub" ]]; then
 fi &&
 
 # Clean up some debug files etc
-(rm -f /usr/lib/grub/{i386-pc,${_EFI_ARCH}-efi}/{*.module,*.image,kernel.exec,gdb_grub,gmodule.pl} || true)
+(rm -f /usr/lib/grub/{i386-pc,${_EFI_DIR}}/{*.module,*.image,kernel.exec,gdb_grub,gmodule.pl} || true)
