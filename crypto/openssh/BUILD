@@ -1,15 +1,16 @@
-add_priv_user sshd:sshd &&
+OPTS+=" --sysconfdir=/etc/ssh" &&
+default_build &&
 
-OPTS=$OPTS" --sysconfdir=/etc/ssh" &&
-default_build  &&
-
-# create /var/empty
-mkdir -p /var/empty &&
-chown root:sys /var/empty &&
-chmod 755 /var/empty &&
-
-# drop-in directory read by the Include at the top of sshd_config
-install -d -m755 /etc/ssh/sshd_config.d &&
+# Lunar's defaults, read by the Include at the top of sshd_config. Never
+# overwrite an existing copy, it may have local changes.
+cp $SCRIPT_DIRECTORY/sshd_config.d/10-lunar-defaults.conf . &&
+if ! in_depends $MODULE Linux-PAM; then
+  # sshd warns about UsePAM when it is built without PAM
+  sedit '/^# PAM account/,/^UsePAM/d' 10-lunar-defaults.conf
+fi &&
+if [ ! -e /etc/ssh/sshd_config.d/10-lunar-defaults.conf ]; then
+  install -Dm644 {.,/etc/ssh/sshd_config.d}/10-lunar-defaults.conf
+fi &&
 
 # install ssh-copy-id script and man page
 install -Dm755 {contrib,/usr/bin}/ssh-copy-id &&
