@@ -6,7 +6,7 @@ default_build &&
 cp $SCRIPT_DIRECTORY/sshd_config.d/10-lunar-defaults.conf . &&
 if ! in_depends $MODULE Linux-PAM; then
   # sshd warns about UsePAM when it is built without PAM
-  sedit '/^# PAM account/d; /^UsePAM/d' 10-lunar-defaults.conf
+  sedit '/^# PAM account/,/^UsePAM/d' 10-lunar-defaults.conf
 fi &&
 if [ ! -e /etc/ssh/sshd_config.d/10-lunar-defaults.conf ]; then
   install -Dm644 {.,/etc/ssh/sshd_config.d}/10-lunar-defaults.conf
