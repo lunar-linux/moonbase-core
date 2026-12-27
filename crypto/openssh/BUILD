@@ -1,8 +1,8 @@
 OPTS+=" --sysconfdir=/etc/ssh" &&
 default_build &&
 
-# Lunar's defaults, read by the Include at the top of sshd_config. /etc/ssh is
-# on lunar's protected list, so like sshd_config an existing copy is kept.
+# Lunar's defaults, read by the Include at the top of sshd_config. Never
+# overwrite an existing copy, it may have local changes.
 cp $SCRIPT_DIRECTORY/sshd_config.d/10-lunar-defaults.conf . &&
 if ! in_depends $MODULE Linux-PAM; then
   # sshd warns about UsePAM when it is built without PAM
