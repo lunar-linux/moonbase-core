@@ -1,0 +1,8 @@
+./configure &&
+make linux_noasm &&
+
+prepare_install &&
+
+make install &&
+
+gather_docs BUGS WHERE ToDo
