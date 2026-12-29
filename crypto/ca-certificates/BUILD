@@ -6,10 +6,12 @@ install -D -m644 sbin/update-ca-certificates.8 /usr/share/man/man8/update-ca-cer
 
 make install &&
 
+# Write through tee: a redirect is done by lin's own shell, which installwatch
+# doesn't see, so the file would be missing from the install log.
 (
-  cd /usr/share/ca-certificates
+  cd /usr/share/ca-certificates &&
   find . -name '*.crt' | sort | cut -b3-
-) > /etc/ca-certificates.conf &&
+) | tee /etc/ca-certificates.conf > /dev/null &&
 
 # Make CA bundle present in the most popular places.
 mkdir -p /etc/pki/tls /usr/share/ssl &&
