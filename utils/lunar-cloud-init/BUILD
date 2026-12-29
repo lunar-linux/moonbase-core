@@ -28,4 +28,11 @@ if [ ! -e /etc/cloud/cloud.cfg ]; then
 fi &&
 
 install -d -m755 /var/lib/cloud &&
-install -D -m644 -t /usr/share/doc/$MODULE usr/share/doc/lunar-cloud-init/*
+install -D -m644 -t /usr/share/doc/$MODULE usr/share/doc/lunar-cloud-init/* &&
+
+# Enable per the shipped preset; inert without a seed. Done here rather than
+# in POST_INSTALL so installwatch logs the links. disable first: systemctl
+# doesn't touch a link that already exists, so it would go unlogged.
+UNITS="cloud-init.target cloud-init-local.service cloud-init.service cloud-final.service" &&
+systemctl -q disable $UNITS &&
+systemctl preset $UNITS
