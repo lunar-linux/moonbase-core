@@ -1,0 +1,5 @@
+# cryptsetup needs lvm2 and lvm2 needs systemd, so systemd is built first,
+# without it. Rebuild with cryptsetup once it's installed: without
+# systemd-cryptsetup an encrypted system can't be opened at boot.
+on_install cryptsetup enable cryptsetup
+on_install cryptsetup lin
