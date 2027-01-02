@@ -15,12 +15,12 @@ echo | make oldconfig
 LD_PRELOAD= cp .config $CONFIG_CACHE/.config.current
 rm -f arch/${MYARCH}/boot/$KIMAGE
 
-make ${MAKES:+-j$MAKES} $KIMAGE
-make ${MAKES:+-j$MAKES} modules
-backup_mods_krnl $FULL_VERSION
-prepare_install
-make INSTALL_MOD_STRIP=1 modules_install
+make ${MAKES:+-j$MAKES} $KIMAGE &&
+make ${MAKES:+-j$MAKES} modules &&
+backup_mods_krnl $FULL_VERSION &&
+prepare_install &&
+make INSTALL_MOD_STRIP=1 modules_install &&
 
-cp arch/${MYARCH}/boot/$KIMAGE /boot/vmlinuz-$FULL_VERSION-$(arch)
-cp System.map /boot/System.map-$FULL_VERSION-$(arch)
+cp arch/${MYARCH}/boot/$KIMAGE /boot/vmlinuz-$FULL_VERSION-$(arch) &&
+cp System.map /boot/System.map-$FULL_VERSION-$(arch) &&
 gzip -c -9 .config > /boot/config-$FULL_VERSION-$(arch).gz
